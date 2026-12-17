@@ -347,7 +347,7 @@ model_fields = {
     field_type = UVEL,
     is_available = TRUE,
     input_name = "UGRD",
-    do_write = FALSE,
+    do_write = TRUE,
     output_name = "UVEL"
   }
   ,
@@ -355,7 +355,7 @@ model_fields = {
     field_type = VVEL,
     is_available = TRUE,
     input_name = "VGRD",
-    do_write = FALSE,
+    do_write = TRUE,
     output_name = "VVEL"
   }
   ,
@@ -363,7 +363,7 @@ model_fields = {
     field_type = WVEL,
     is_available = TRUE,
     input_name = "VVEL",
-    do_write = FALSE,
+    do_write = TRUE,
     output_name = "WVEL"
   }
 };
