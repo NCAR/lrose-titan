@@ -1,0 +1,10 @@
+#! /bin/csh
+
+source set_env_vars
+
+cd $PROJ_DIR/params
+
+Rview -params Rview.titanDP -debug >& /tmp/Rview.titanDP.log &
+
+
+
