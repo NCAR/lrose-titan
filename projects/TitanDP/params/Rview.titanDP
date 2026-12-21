@@ -228,7 +228,7 @@ Rview.use_track_data: true
 
 # If you are using track data you need to specify the URL for the DsTitanServer
 
-Rview.titan_server_url: $(DATA_DIR)/titan_dp/storms
+Rview.titan_server_url: $(DATA_DIR)/titanDP/storms
 
 # How often to check for new track data (secs)
 

@@ -1060,7 +1060,7 @@ FOKR_cat4_zmax_thresh = 65;
 //
 // Type: string
 
-storm_data_dir = "$(DATA_DIR)/titan_dp/storms";
+storm_data_dir = "$(DATA_DIR)/titanDP/storms";
 
 ///////////// store_storm_runs ////////////////////////
 //
