@@ -1,0 +1,9 @@
+#! /bin/csh
+
+source set_env_vars
+
+cd $PROJ_DIR/params
+
+Titan -params Titan.kftg -start "2015 06 25 00 00 00" -end "2015 06 27 00 00 00" -debug
+
+
