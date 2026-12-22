@@ -1586,7 +1586,7 @@ height_scaler = 0.001;
 // Type: string
 //
 
-landuse_url = "";
+landuse_url = "$(DATA_DIR)/mdv/relief_20150626&RGBA";
 
  ///////////// landuse_colorscale //////////////////////
 //
