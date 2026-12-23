@@ -40,7 +40,7 @@ debug = DEBUG_OFF;
 //
 // Type: string
 
-instance = "test";
+instance = "kftg";
 
 //======================================================================
 //
@@ -223,49 +223,137 @@ vel_available = TRUE;
 
 vel_field_name = "VEL";
 
-///////////// zdr_field_name //////////////////////////
+//======================================================================
 //
-// ZDR field name in input file.
+// FIELDS FOR THE ENHANCED STORM PROPERTIES.
 //
-// Not read yet: reserved for the dual-pol storm properties (Phase 2). 
-//   If ZDR is not available, set this to an empty string.
+// The fields used by the enhanced storm properties, by role. A field is 
+//   read only if an enabled property needs it (see ENHANCED STORM 
+//   PROPERTIES), so the fields listed here cost nothing otherwise. The 
+//   convectivity, model temperature and model winds keep their own field 
+//   name params.
 //
-// Type: string
+//======================================================================
+ 
+///////////// input_fields ////////////////////////////
+//
+// Input fields by role.
+//
+// role: what the field is used for. name: the field name in the input 
+//   volume. required: if TRUE, a scan whose volume lacks the field (when 
+//   it is needed) is not processed; if FALSE, the properties that need it 
+//   are set missing for that scan, with one warning per field per run. A 
+//   role not listed here is not available. The fields must be on the 
+//   reflectivity grid: the 3-D fields on its levels, and the 2-D fields 
+//   (FIELD_PRECIP_RATE_2D, FIELD_ECHO_TYPE_2D, FIELD_TERRAIN_HT) with a 
+//   single level. A field on another grid is treated as missing for the 
+//   scan. FIELD_PRECIP_RATE_3D and FIELD_PRECIP_RATE_2D are precip rates 
+//   in mm/hr. FIELD_PID holds NCAR PID codes. FIELD_ECHO_TYPE_3D and 
+//   FIELD_ECHO_TYPE_2D hold the ECCO categories. FIELD_TERRAIN_HT is in 
+//   km MSL.
+//
+// Type: struct
+//   typedef struct {
+//      field_role_t role;
+//        Options:
+//          FIELD_ZDR
+//          FIELD_KDP
+//          FIELD_RHOHV
+//          FIELD_PID
+//          FIELD_PRECIP_RATE_3D
+//          FIELD_PRECIP_RATE_2D
+//          FIELD_ECHO_TYPE_3D
+//          FIELD_ECHO_TYPE_2D
+//          FIELD_AZ_SHEAR
+//          FIELD_TERRAIN_HT
+//          FIELD_COVERAGE
+//          FIELD_BEAM_HT
+//          FIELD_EXTINCTION
+//      string name;
+//      boolean required;
+//   }
+//
+// 1D array - variable length.
 
-zdr_field_name = "ZDR";
-
-///////////// kdp_field_name //////////////////////////
-//
-// KDP field name in input file.
-//
-// Not read yet: reserved for the dual-pol storm properties (Phase 2). 
-//   If KDP is not available, set this to an empty string.
-//
-// Type: string
-
-kdp_field_name = "KDP";
-
-///////////// pid_field_name //////////////////////////
-//
-// PID field name in input file.
-//
-// Not read yet: reserved for the dual-pol storm properties (Phase 2). 
-//   If PID is not available, set this to an empty string.
-//
-// Type: string
-
-pid_field_name = "PID";
-
-///////////// qpe_field_name //////////////////////////
-//
-// QPE field name in input file.
-//
-// Not read yet: reserved for the dual-pol storm properties (Phase 2). 
-//   If QPE is not available, set this to an empty string.
-//
-// Type: string
-
-qpe_field_name = "QPE_HYBRID";
+input_fields = {
+  {
+    role = FIELD_ZDR,
+    name = "ZDR",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_KDP,
+    name = "KDP",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_RHOHV,
+    name = "RHOHV",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_PID,
+    name = "PID",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_PRECIP_RATE_3D,
+    name = "RATE_HYBRID",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_PRECIP_RATE_2D,
+    name = "QPE_HYBRID",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_ECHO_TYPE_3D,
+    name = "EchoType3D",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_ECHO_TYPE_2D,
+    name = "EchoType2D",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_AZ_SHEAR,
+    name = "AzShear",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_TERRAIN_HT,
+    name = "terrain_ht",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_COVERAGE,
+    name = "Coverage",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_BEAM_HT,
+    name = "BeamHt",
+    required = FALSE
+  }
+  ,
+  {
+    role = FIELD_EXTINCTION,
+    name = "extinction",
+    required = FALSE
+  }
+};
 
 //======================================================================
 //
@@ -919,6 +1007,130 @@ model_u_field_name = "U";
 // Type: string
 
 model_v_field_name = "V";
+
+//======================================================================
+//
+// ENHANCED STORM PROPERTIES.
+//
+// IN DEVELOPMENT: the properties are not computed yet. Turning a group 
+//   on reads the fields it needs, and records the setting in the storms 
+//   file, but the properties stay missing. Each group is off by default, 
+//   so a params file without these settings runs as before. The settings 
+//   are stored in the storms file, and must not change within a day: on 
+//   restart with different settings, the day's files are started again.
+//
+//======================================================================
+ 
+///////////// compute_temp_props //////////////////////
+//
+// Option to compute the temperature properties.
+//
+// Freezing level, -20C and divergence level heights at the storm, and 
+//   the fractions and volumes of the storm in the temperature regions. 
+//   Needs the model temperature (model_temp_field_name) in the input 
+//   volume (use_model_data_from_input_volume).
+//
+// Type: boolean
+
+compute_temp_props = FALSE;
+
+///////////// compute_precip_from_rate ////////////////
+//
+// Option to compute precip from a precip rate field.
+//
+// The precip flux and the mean and max precip rate over the storm's 
+//   projected area, from the field chosen by precip_rate_source. The v5 
+//   precip_flux, from Z-R, is unchanged.
+//
+// Type: boolean
+
+compute_precip_from_rate = FALSE;
+
+///////////// precip_rate_source //////////////////////
+//
+// Source of the precip rate for compute_precip_from_rate.
+//
+// PRECIP_RATE_FROM_2D_FIELD: the FIELD_PRECIP_RATE_2D field. 
+//   PRECIP_RATE_FROM_3D_FIELD: the FIELD_PRECIP_RATE_3D field, on the 
+//   plane chosen by precip_computation_mode.
+//
+// Type: enum
+// Options:
+//     PRECIP_RATE_FROM_2D_FIELD
+//     PRECIP_RATE_FROM_3D_FIELD
+
+precip_rate_source = PRECIP_RATE_FROM_2D_FIELD;
+
+///////////// compute_pid_props ///////////////////////
+//
+// Option to compute the PID properties.
+//
+// Fractions of the storm volume in each PID class and group. Needs 
+//   FIELD_PID, and the temperature for the properties by temperature 
+//   region.
+//
+// Type: boolean
+
+compute_pid_props = FALSE;
+
+///////////// compute_echo_type_props /////////////////
+//
+// Option to compute the echo type properties.
+//
+// Fractions of the storm volume and projected area in each ECCO echo 
+//   type, and the convectivity statistics. Needs FIELD_ECHO_TYPE_3D, 
+//   FIELD_ECHO_TYPE_2D and the convectivity (convectivity_field_name).
+//
+// Type: boolean
+
+compute_echo_type_props = FALSE;
+
+///////////// compute_zdr_kdp_columns /////////////////
+//
+// Option to compute the ZDR and KDP columns.
+//
+// The ZDR and KDP columns above the freezing level. Needs FIELD_ZDR, 
+//   FIELD_KDP and the temperature.
+//
+// Type: boolean
+
+compute_zdr_kdp_columns = FALSE;
+
+///////////// compute_rotation ////////////////////////
+//
+// Option to compute the rotation properties.
+//
+// Azimuthal shear maxima and mesocyclone depth. Needs FIELD_AZ_SHEAR, 
+//   and FIELD_TERRAIN_HT for the layers above ground level.
+//
+// Type: boolean
+
+compute_rotation = FALSE;
+
+///////////// compute_terrain_props ///////////////////
+//
+// Option to compute the terrain and data quality properties.
+//
+// Terrain height under the storm, base and top above ground level, 
+//   radar coverage, lowest beam height and beam blockage. Needs 
+//   FIELD_TERRAIN_HT, FIELD_COVERAGE, FIELD_BEAM_HT and FIELD_EXTINCTION.
+//
+// Type: boolean
+
+compute_terrain_props = FALSE;
+
+///////////// store_model_winds ///////////////////////
+//
+// Option to store the model winds at each storm.
+//
+// The mean wind in the steering layer, the 0-6 km shear and the wind 
+//   profile, so that the storms can be retracked from the storms file 
+//   alone. Needs the model winds (model_u_field_name, model_v_field_name) 
+//   in the input volume (use_model_data_from_input_volume).
+//
+// Type: boolean
+
+store_model_winds = FALSE;
 
 //======================================================================
 //
