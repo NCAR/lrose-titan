@@ -1103,13 +1103,275 @@ divergence_level_temp_c = -25;
 //
 // Option to compute the PID properties.
 //
-// Fractions of the storm volume in each PID class and group. Needs 
-//   FIELD_PID, and the temperature for the properties by temperature 
-//   region.
+// From FIELD_PID, with the classes in pid_classes. Every fraction is of 
+//   the whole storm volume, so fraction x volume gives the volume. 
+//   pid_weather_frac, pid_nonweather_frac, pid_missing_frac: the storm 
+//   volume with a weather class, with any other code (a non-weather 
+//   class, or a code not in pid_classes), and with no PID (code 0, low 
+//   SNR or interest, or no value); they add to 1. pid_vol_frac_liquid, 
+//   _ice, _mixed, _graupel, _hail: the storm volume in the classes with 
+//   each group flag; a class may be in more than one group. pid_vol_frac: 
+//   a 2-D column (n_pid_classes), the fraction in each weather class, in 
+//   the order of pid_classes. graupel_hail_vol_mixed_phase (km3): the 
+//   volume of the graupel and hail classes between the freezing level and 
+//   the divergence level, the charging region; needs the temperature, as 
+//   for compute_temp_props. hail_top_ht (km): the height of the highest 
+//   cell with a hail class. The class table is stored in the storms file.
 //
 // Type: boolean
 
 compute_pid_props = FALSE;
+
+///////////// pid_classes /////////////////////////////
+//
+// PID classes, for compute_pid_props.
+//
+// pid_code: the NCAR PID code (NcarParticleId). label: a name for the 
+//   class, stored in the storms file. is_weather: the class gets a column 
+//   in pid_vol_frac and counts in pid_weather_frac; other codes count as 
+//   non-weather. is_liquid, is_ice, is_mixed, is_graupel, is_hail: the 
+//   groups the class is in. Code 0 (no PID) always counts as missing; a 
+//   code not in the table counts as non-weather. Graupel and small hail 
+//   (code 8) is its own group, apart from hail (codes 6 and 7): on the 
+//   KFTG test data it is most of the strong echo, and would swamp the 
+//   hail fraction (user, 2026-12-26; to be checked with more results). 
+//   The table must not change within a day file.
+//
+// Type: struct
+//   typedef struct {
+//      int pid_code;
+//      string label;
+//      boolean is_weather;
+//      boolean is_liquid;
+//      boolean is_ice;
+//      boolean is_mixed;
+//      boolean is_graupel;
+//      boolean is_hail;
+//   }
+//
+// 1D array - variable length.
+
+pid_classes = {
+  {
+    pid_code = 1,
+    label = "cloud",
+    is_weather = TRUE,
+    is_liquid = TRUE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 2,
+    label = "drizzle",
+    is_weather = TRUE,
+    is_liquid = TRUE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 3,
+    label = "light_rain",
+    is_weather = TRUE,
+    is_liquid = TRUE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 4,
+    label = "moderate_rain",
+    is_weather = TRUE,
+    is_liquid = TRUE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 5,
+    label = "heavy_rain",
+    is_weather = TRUE,
+    is_liquid = TRUE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 6,
+    label = "hail",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = TRUE
+  }
+  ,
+  {
+    pid_code = 7,
+    label = "rain_hail_mixture",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = TRUE,
+    is_graupel = FALSE,
+    is_hail = TRUE
+  }
+  ,
+  {
+    pid_code = 8,
+    label = "graupel_small_hail",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = TRUE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 9,
+    label = "graupel_rain",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = TRUE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 10,
+    label = "dry_snow",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = TRUE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 11,
+    label = "wet_snow",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = TRUE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 12,
+    label = "ice_crystals",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = TRUE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 13,
+    label = "irreg_ice_crystals",
+    is_weather = TRUE,
+    is_liquid = FALSE,
+    is_ice = TRUE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 14,
+    label = "supercooled_drops",
+    is_weather = TRUE,
+    is_liquid = TRUE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 15,
+    label = "flying_insects",
+    is_weather = FALSE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 16,
+    label = "second_trip",
+    is_weather = FALSE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 17,
+    label = "ground_clutter",
+    is_weather = FALSE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 18,
+    label = "saturated_snr",
+    is_weather = FALSE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 19,
+    label = "chaff",
+    is_weather = FALSE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+  ,
+  {
+    pid_code = 20,
+    label = "misc",
+    is_weather = FALSE,
+    is_liquid = FALSE,
+    is_ice = FALSE,
+    is_mixed = FALSE,
+    is_graupel = FALSE,
+    is_hail = FALSE
+  }
+};
 
 ///////////// compute_echo_type_props /////////////////
 //
@@ -1128,12 +1390,82 @@ compute_echo_type_props = FALSE;
 //
 // Option to compute the ZDR and KDP columns.
 //
-// The ZDR and KDP columns above the freezing level. Needs FIELD_ZDR, 
-//   FIELD_KDP and the temperature.
+// Candidate updraft (ZDR) and heavy-rain (KDP) columns, found by 
+//   clumping within each storm (plan §5.6). The storm's cells whose 
+//   field value is at or above the threshold, and whose temperature is 
+//   below max_temp_c, are clumped in 3-D, as the storms themselves are, 
+//   so a column that tilts with height stays in one clump; the largest 
+//   clump by volume is the column. zdr_col_n: the number of clumps of at 
+//   least min_vol_km3 (0: no column). zdr_col_vol: the volume of the 
+//   largest clump (km3; 0 if none). zdr_col_ht: its top (km MSL). 
+//   zdr_col_depth: its top minus the freezing level, the mean of the 
+//   freezing level over the clump's grid columns (km). zdr_col_max: the 
+//   largest ZDR in it. The same for KDP. All are missing for a scan 
+//   without the field or the temperature. See zdr_column and kdp_column. 
+//   Needs FIELD_ZDR, FIELD_KDP and the model temperature in the input 
+//   volume.
 //
 // Type: boolean
 
 compute_zdr_kdp_columns = FALSE;
+
+///////////// zdr_column //////////////////////////////
+//
+// ZDR column settings, for compute_zdr_kdp_columns.
+//
+// threshold: a cell is a candidate if its ZDR is at or above this (dB). 
+//   max_temp_c: and its temperature is below this (C). The default, 20 C, 
+//   keeps nearly all of the storm, so that good candidates are not left 
+//   out while we gain experience (user, 2026-12-26); lowering it towards 
+//   0 C restricts the column to the cold part of the storm. min_overlap: 
+//   as min_grid_overlap, for joining the runs of candidate cells into 
+//   clumps: runs in adjacent rows of a level, or in the same row of 
+//   adjacent levels, join if they overlap by at least this many cells. 
+//   The default, 1, joins cells that share a face, the same in x, y and 
+//   height: a column that tilts stays in one clump as long as it has some 
+//   width and does not shift by its full width from one level to the 
+//   next, which is not physically likely (user, 2026-12-26). 0 also joins 
+//   runs whose corners touch, but only along x, so it is not symmetrical 
+//   in x and y. min_vol_km3: a clump smaller than this is not counted as 
+//   a column. Stored in the storms file.
+//
+// Type: struct
+//   typedef struct {
+//      double threshold;
+//      double max_temp_c;
+//      int min_overlap;
+//      double min_vol_km3;
+//   }
+//
+
+zdr_column = {
+    threshold = 1,
+    max_temp_c = 20,
+    min_overlap = 1,
+    min_vol_km3 = 1
+};
+
+///////////// kdp_column //////////////////////////////
+//
+// KDP column settings, for compute_zdr_kdp_columns.
+//
+// As zdr_column, with threshold in deg/km.
+//
+// Type: struct
+//   typedef struct {
+//      double threshold;
+//      double max_temp_c;
+//      int min_overlap;
+//      double min_vol_km3;
+//   }
+//
+
+kdp_column = {
+    threshold = 1,
+    max_temp_c = 20,
+    min_overlap = 1,
+    min_vol_km3 = 1
+};
 
 ///////////// compute_rotation ////////////////////////
 //
