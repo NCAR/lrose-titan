@@ -1569,6 +1569,93 @@ dp_histograms = {
   }
 };
 
+///////////// compute_storm_stats /////////////////////
+//
+// Option to compute statistics of fields over each storm.
+//
+// For each entry in dp_storm_stats, one gprops column per statistic, 
+//   named <field>_<stat>[_<region>] (plan §5.6), e.g. zdr_mean, 
+//   kdp_p90_below_frz. The statistics are over the storm's cells in the 
+//   region with a valid value, each cell weighted by its volume, as the 
+//   storm volume is. MEAN: the mean. SD: the standard deviation 
+//   (population, volume-weighted). MIN, MAX. P10, P50, P90: percentiles, 
+//   the first value, in increasing order, at which the cumulative volume 
+//   reaches 10, 50 or 90% of the volume with a valid value. A statistic 
+//   is missing if the region has no valid value, and for a scan without 
+//   the field, or without the temperature for a region other than ALL. 
+//   The columns are listed in the storms file, one entry per column 
+//   (storm_stats_column, storm_stats_field, storm_stats_stat, 
+//   storm_stats_region).
+//
+// Type: boolean
+
+compute_storm_stats = FALSE;
+
+///////////// dp_storm_stats //////////////////////////
+//
+// Field statistics, for compute_storm_stats.
+//
+// field: STATS_ZDR (FIELD_ZDR, dB), STATS_KDP (FIELD_KDP, deg/km), 
+//   STATS_RHOHV (FIELD_RHOHV) or STATS_CONVECTIVITY 
+//   (convectivity_field_name). stats: a comma-separated list of MEAN, SD, 
+//   MIN, MAX, P10, P50, P90 (case does not matter). region: the storm's 
+//   cells to use, by the height of the cell against the levels of its 
+//   grid column, as for the temperature properties: REGION_ALL, every 
+//   cell; REGION_BELOW_FREEZING, below the freezing level (suffix 
+//   _below_frz); REGION_ABOVE_FREEZING, at or above it (_above_frz); 
+//   REGION_MIXED_PHASE_LAYER, from the freezing level up to the 
+//   divergence level (_mixed_phase). The regions other than ALL need the 
+//   model temperature (model_temp_field_name, 
+//   use_model_data_from_input_volume); a cell in a column with no 
+//   temperature is in none of them. An unknown statistic, or a column 
+//   already given by an earlier entry, is left out with a warning. The 
+//   table must not change within a day file.
+//
+// Type: struct
+//   typedef struct {
+//      stats_field_t field;
+//        Options:
+//          STATS_ZDR
+//          STATS_KDP
+//          STATS_RHOHV
+//          STATS_CONVECTIVITY
+//      string stats;
+//      stats_region_t region;
+//        Options:
+//          REGION_ALL
+//          REGION_BELOW_FREEZING
+//          REGION_ABOVE_FREEZING
+//          REGION_MIXED_PHASE_LAYER
+//   }
+//
+// 1D array - variable length.
+
+dp_storm_stats = {
+  {
+    field = STATS_ZDR,
+    stats = "MEAN,MAX,P90",
+    region = REGION_ALL
+  }
+  ,
+  {
+    field = STATS_ZDR,
+    stats = "MEAN,MAX",
+    region = REGION_ABOVE_FREEZING
+  }
+  ,
+  {
+    field = STATS_KDP,
+    stats = "MEAN,MAX,P90",
+    region = REGION_BELOW_FREEZING
+  }
+  ,
+  {
+    field = STATS_RHOHV,
+    stats = "MIN,MEAN",
+    region = REGION_ALL
+  }
+};
+
 ///////////// compute_rotation ////////////////////////
 //
 // Option to compute the rotation properties.
