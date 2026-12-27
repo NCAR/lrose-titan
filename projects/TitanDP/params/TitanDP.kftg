@@ -1488,6 +1488,87 @@ kdp_column = {
 
 compute_layer_props = FALSE;
 
+///////////// compute_histograms //////////////////////
+//
+// Option to compute fixed-bin histograms of fields over each storm.
+//
+// For each entry in dp_histograms, a 2-D column of the gprops table, 
+//   <field>_hist_vol, dimension n_<field>_hist_bins: the fraction of the 
+//   whole storm volume in each bin (plan §5.10), so fraction x volume 
+//   gives the volume in the bin. The bins are fixed for the day file, 
+//   unlike the v5 dBZ histogram. The first bin also takes the values 
+//   below it, and the last the values above it, so no valid value is left 
+//   out; <field>_hist_missing_frac is the fraction with no valid value, 
+//   so the bins and it add to 1. The lower edges of the bins, and their 
+//   width, are stored in the storms file (<field>_hist_bin_lower, 
+//   <field>_hist_bin_width). All are missing for a scan without the 
+//   field.
+//
+// Type: boolean
+
+compute_histograms = FALSE;
+
+///////////// dp_histograms ///////////////////////////
+//
+// Histograms, for compute_histograms.
+//
+// field: HIST_ZDR (FIELD_ZDR, dB), HIST_KDP (FIELD_KDP, deg/km), 
+//   HIST_RHOHV (FIELD_RHOHV), HIST_TEMP (the model temperature, 
+//   model_temp_field_name, in C; needs use_model_data_from_input_volume) 
+//   or HIST_CONVECTIVITY (convectivity_field_name). bin_start: the lower 
+//   edge of the first bin. bin_width: the width of each bin (> 0). 
+//   n_bins: the number of bins (>= 1); the bins run from bin_start to 
+//   bin_start + n_bins x bin_width, with the first and last open-ended. 
+//   The column names come from the field: zdr, kdp, rhohv, temp, 
+//   convectivity. A field listed twice uses its first entry. The table 
+//   must not change within a day file.
+//
+// Type: struct
+//   typedef struct {
+//      hist_field_t field;
+//        Options:
+//          HIST_ZDR
+//          HIST_KDP
+//          HIST_RHOHV
+//          HIST_TEMP
+//          HIST_CONVECTIVITY
+//      double bin_start;
+//      double bin_width;
+//      int n_bins;
+//   }
+//
+// 1D array - variable length.
+
+dp_histograms = {
+  {
+    field = HIST_ZDR,
+    bin_start = -2,
+    bin_width = 0.5,
+    n_bins = 16
+  }
+  ,
+  {
+    field = HIST_KDP,
+    bin_start = -1,
+    bin_width = 0.25,
+    n_bins = 20
+  }
+  ,
+  {
+    field = HIST_TEMP,
+    bin_start = -70,
+    bin_width = 5,
+    n_bins = 20
+  }
+  ,
+  {
+    field = HIST_CONVECTIVITY,
+    bin_start = 0,
+    bin_width = 0.1,
+    n_bins = 10
+  }
+};
+
 ///////////// compute_rotation ////////////////////////
 //
 // Option to compute the rotation properties.
