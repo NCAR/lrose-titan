@@ -1208,7 +1208,23 @@ store_model_winds = FALSE;
 
 //======================================================================
 //
-// OPTION FOR CALCULATING HAIL METRICS.
+// HAIL METRICS.
+//
+// Both sets of hail metrics are computed and stored for every storm (in 
+//   Titan v5 they shared a union in the storm properties, and 
+//   hail_detection_mode chose one set; that param is gone).
+//
+// The Titan hail metrics: the Foote-Krauss category (FOKR), the 
+//   Waldvogel probability of hail, the hail mass aloft and the vertically 
+//   integrated hail mass (VIHM).
+//
+// The NEXRAD Hail Detection Algorithm (HDA): POH, the probability of 
+//   hail (Waldvogel); SHI, the severe hail index; POSH, the probability 
+//   of severe hail; and MEHS, the maximum expected hail size (mm). The 
+//   HDA is described in: Arthur Witt, Michael D. Eilts, Gregory J. 
+//   Stumpf, J. T. Johnson, E. DeWayne Mitchell and Kevin W. Thomas: An 
+//   Enhanced Hail Detection Algorithm for the WSR-88D. Weather and 
+//   Forecasting, Volume 13, June 1998.
 //
 // The freezing level and the height of -20C used for the hail metrics 
 //   come from the model temperature, or the ICAO standard atmosphere - 
@@ -1216,34 +1232,6 @@ store_model_winds = FALSE;
 //
 //======================================================================
  
-///////////// hail_detection_mode /////////////////////
-//
-// Mode for detecting hail.
-//
-
-//
-// HAIL_METRICS: compute the hail metrics: Foote-Krauss category (FOKR), 
-//   Waldvogel-probability-of-hail, hail-mass-aloft and 
-//   vertically-integrated-hail-mass (VIHM). This is the legacy mode in 
-//   Titan. 
-//
-// NEXRAD_HDA: run the NEXRAD Hail Detection Algorithm. This computes 
-//   POH - the probability of hail (Waldvogel), SHI - the Severe Hail 
-//   Index, POSH - the Probability Of Severe Hail, and MESM - the Maximum 
-//   Estimated Hail Size (mm).
-//
-// The NEXRAD HDA is described in: Arthur Witt, Michael D. Eilts, 
-//   Gregory J. Stumpf, J. T. Johnson, E. DeWayne Mitchell and Kevin W. 
-//   Thomas: An Enhanced Hail Detection Algorithm for the WSR-88D. Weather 
-//   and Forecasting, Volume 13, June 1998.
-//
-// Type: enum
-// Options:
-//     HAIL_METRICS
-//     NEXRAD_HDA
-
-hail_detection_mode = HAIL_METRICS;
-
 ///////////// debug_hail_metrics //////////////////////
 //
 // Debug option for hail metrics.
