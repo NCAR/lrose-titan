@@ -1053,12 +1053,11 @@ model_v_field_name = "V";
 //
 // ENHANCED STORM PROPERTIES.
 //
-// IN DEVELOPMENT: only the temperature properties (compute_temp_props), 
-//   the terrain and data quality properties (compute_terrain_props), the 
-//   model winds (store_model_winds) and dp_precip_flux (see PRECIP FLUX, 
-//   no switch) are computed so far. Turning another group on reads the 
-//   fields it needs, and records the setting in the storms file, but its 
-//   properties stay missing. Each group is off by default, so a params 
+// IN DEVELOPMENT: every group is computed except the rotation 
+//   (compute_rotation), which waits for the azimuthal shear field; 
+//   turning it on reads the fields it needs, and records the setting in 
+//   the storms file, but its properties stay missing. dp_precip_flux (see 
+//   PRECIP FLUX) has no switch. Each group is off by default, so a params 
 //   file without these settings runs as before. The settings are stored 
 //   in the storms file, and must not change within a day: on restart with 
 //   different settings, the day's files are started again.
@@ -1377,14 +1376,122 @@ pid_classes = {
 //
 // Option to compute the echo type properties.
 //
-// Fractions of the storm volume in each ECCO echo type, fractions of 
-//   the projected area by the column-maximum echo type, and the 
-//   convectivity statistics. Needs FIELD_ECHO_TYPE_3D and the 
-//   convectivity (convectivity_field_name).
+// From FIELD_ECHO_TYPE_3D, the ECCO categories, with the types in 
+//   echo_types (plan §5.5). Volume fractions are of the whole storm 
+//   volume, area fractions of the storm's projected area, so fraction x 
+//   volume (or area) gives the volume (or area). convective_vol_frac, 
+//   stratiform_vol_frac: the storm volume in the types with each flag. 
+//   echo_type_missing_frac: the storm volume with no echo type (code 0, 
+//   or no value). echo_type_vol_frac: a 2-D column (n_echo_types), the 
+//   fraction in each type, in the order of echo_types. The area fractions 
+//   use one type per grid column, the largest code among the storm's 
+//   cells in the column, which is the most convective: 
+//   convective_area_frac, stratiform_area_frac, 
+//   echo_type_missing_area_frac (columns with no echo type) and 
+//   echo_type_area_frac (2-D, n_echo_types). A code not in echo_types is 
+//   in no type, and not missing. With compute_layer_props, the layers get 
+//   convective_frac, stratiform_frac and echo_type_missing_frac, 
+//   fractions of the storm volume in the layer. The convectivity 
+//   statistics are in dp_storm_stats (STATS_CONVECTIVITY). The type table 
+//   is stored in the storms file.
 //
 // Type: boolean
 
 compute_echo_type_props = FALSE;
+
+///////////// echo_types //////////////////////////////
+//
+// ECCO echo types, for compute_echo_type_props and the CONVECTIVE and 
+//   STRATIFORM regions of dp_storm_stats.
+//
+// code: the ECCO category (ConvStratFinder::category_t). label: a name 
+//   for the type, stored in the storms file. is_convective, 
+//   is_stratiform: the groups the type is in; mixed is in neither. Every 
+//   type gets a column in echo_type_vol_frac and echo_type_area_frac. A 
+//   code outside 1 to 255, or listed again, is left out with a warning. 
+//   The table must not change within a day file.
+//
+// Type: struct
+//   typedef struct {
+//      int code;
+//      string label;
+//      boolean is_convective;
+//      boolean is_stratiform;
+//   }
+//
+// 1D array - variable length.
+
+echo_types = {
+  {
+    code = 14,
+    label = "stratiform_low",
+    is_convective = FALSE,
+    is_stratiform = TRUE
+  }
+  ,
+  {
+    code = 15,
+    label = "stratiform",
+    is_convective = FALSE,
+    is_stratiform = TRUE
+  }
+  ,
+  {
+    code = 16,
+    label = "stratiform_mid",
+    is_convective = FALSE,
+    is_stratiform = TRUE
+  }
+  ,
+  {
+    code = 18,
+    label = "stratiform_high",
+    is_convective = FALSE,
+    is_stratiform = TRUE
+  }
+  ,
+  {
+    code = 25,
+    label = "mixed",
+    is_convective = FALSE,
+    is_stratiform = FALSE
+  }
+  ,
+  {
+    code = 32,
+    label = "convective_elevated",
+    is_convective = TRUE,
+    is_stratiform = FALSE
+  }
+  ,
+  {
+    code = 34,
+    label = "convective_shallow",
+    is_convective = TRUE,
+    is_stratiform = FALSE
+  }
+  ,
+  {
+    code = 35,
+    label = "convective",
+    is_convective = TRUE,
+    is_stratiform = FALSE
+  }
+  ,
+  {
+    code = 36,
+    label = "convective_mid",
+    is_convective = TRUE,
+    is_stratiform = FALSE
+  }
+  ,
+  {
+    code = 38,
+    label = "convective_deep",
+    is_convective = TRUE,
+    is_stratiform = FALSE
+  }
+};
 
 ///////////// compute_zdr_kdp_columns /////////////////
 //
@@ -1479,10 +1586,13 @@ kdp_column = {
 //   _hail, as the storm properties of the same names, but as fractions of 
 //   the storm volume in the layer, not of the whole storm (user, 
 //   2026-12-26); fraction x the layer's area x the scan's delta_z gives 
-//   the volume. With compute_zdr_kdp_columns: zdr_mean (dB) and kdp_mean 
-//   (deg/km), means over the storm's cells in the layer with a valid 
-//   value. A value is missing for a layer with no storm cells, or with no 
-//   valid values for a mean, and for a scan without the field.
+//   the volume. With compute_echo_type_props: convective_frac, 
+//   stratiform_frac and echo_type_missing_frac, as the storm volume 
+//   fractions of the similar names. With compute_zdr_kdp_columns: 
+//   zdr_mean (dB) and kdp_mean (deg/km), means over the storm's cells in 
+//   the layer with a valid value. A value is missing for a layer with no 
+//   storm cells, or with no valid values for a mean, and for a scan 
+//   without the field.
 //
 // Type: boolean
 
@@ -1582,9 +1692,9 @@ dp_histograms = {
 //   the first value, in increasing order, at which the cumulative volume 
 //   reaches 10, 50 or 90% of the volume with a valid value. A statistic 
 //   is missing if the region has no valid value, and for a scan without 
-//   the field, or without the temperature for a region other than ALL. 
-//   The columns are listed in the storms file, one entry per column 
-//   (storm_stats_column, storm_stats_field, storm_stats_stat, 
+//   the field, or without what the region needs (the temperature, or the 
+//   echo type). The columns are listed in the storms file, one entry per 
+//   column (storm_stats_column, storm_stats_field, storm_stats_stat, 
 //   storm_stats_region).
 //
 // Type: boolean
@@ -1604,12 +1714,16 @@ compute_storm_stats = FALSE;
 //   cell; REGION_BELOW_FREEZING, below the freezing level (suffix 
 //   _below_frz); REGION_ABOVE_FREEZING, at or above it (_above_frz); 
 //   REGION_MIXED_PHASE_LAYER, from the freezing level up to the 
-//   divergence level (_mixed_phase). The regions other than ALL need the 
-//   model temperature (model_temp_field_name, 
+//   divergence level (_mixed_phase); REGION_CONVECTIVE, cells with a 
+//   convective echo type (_conv); REGION_STRATIFORM, with a stratiform 
+//   echo type (_strat). The freezing-level regions need the model 
+//   temperature (model_temp_field_name, 
 //   use_model_data_from_input_volume); a cell in a column with no 
-//   temperature is in none of them. An unknown statistic, or a column 
-//   already given by an earlier entry, is left out with a warning. The 
-//   table must not change within a day file.
+//   temperature is in none of them. The echo type regions need 
+//   FIELD_ECHO_TYPE_3D, with the types in echo_types; a cell with no echo 
+//   type is in neither. An unknown statistic, or a column already given 
+//   by an earlier entry, is left out with a warning. The table must not 
+//   change within a day file.
 //
 // Type: struct
 //   typedef struct {
@@ -1626,6 +1740,8 @@ compute_storm_stats = FALSE;
 //          REGION_BELOW_FREEZING
 //          REGION_ABOVE_FREEZING
 //          REGION_MIXED_PHASE_LAYER
+//          REGION_CONVECTIVE
+//          REGION_STRATIFORM
 //   }
 //
 // 1D array - variable length.
