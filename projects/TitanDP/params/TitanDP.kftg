@@ -239,7 +239,11 @@ negate_reflectivity_field = FALSE;
 //   See dp_precip_flux_source.
 //
 // FIELD_PID holds NCAR PID codes. FIELD_ECHO_TYPE_3D holds the ECCO 
-//   categories. FIELD_TERRAIN_HT is in km MSL.
+//   categories. FIELD_TERRAIN_HT and FIELD_BEAM_HT are heights MSL, in m 
+//   or km (from the field's units). FIELD_COVERAGE is the radar coverage 
+//   flag, set (non-zero) where the radar sees the grid point. 
+//   FIELD_EXTINCTION is the fraction of the beam blocked by terrain (0 to 
+//   1).
 //
 // Type: struct
 //   typedef struct {
@@ -1049,14 +1053,15 @@ model_v_field_name = "V";
 //
 // ENHANCED STORM PROPERTIES.
 //
-// IN DEVELOPMENT: the properties are not computed yet. Turning a group 
-//   on reads the fields it needs, and records the setting in the storms 
-//   file, but the properties stay missing. The same holds for 
-//   dp_precip_flux (see PRECIP FLUX), which has no switch. Each group is 
-//   off by default, so a params file without these settings runs as 
-//   before. The settings are stored in the storms file, and must not 
-//   change within a day: on restart with different settings, the day's 
-//   files are started again.
+// IN DEVELOPMENT: only the temperature properties (compute_temp_props), 
+//   the terrain and data quality properties (compute_terrain_props), the 
+//   model winds (store_model_winds) and dp_precip_flux (see PRECIP FLUX, 
+//   no switch) are computed so far. Turning another group on reads the 
+//   fields it needs, and records the setting in the storms file, but its 
+//   properties stay missing. Each group is off by default, so a params 
+//   file without these settings runs as before. The settings are stored 
+//   in the storms file, and must not change within a day: on restart with 
+//   different settings, the day's files are started again.
 //
 //======================================================================
  
@@ -1064,14 +1069,35 @@ model_v_field_name = "V";
 //
 // Option to compute the temperature properties.
 //
-// Freezing level, -20C and divergence level heights at the storm, and 
-//   the fractions and volumes of the storm in the temperature regions. 
-//   Needs the model temperature (model_temp_field_name) in the input 
-//   volume (use_model_data_from_input_volume).
+// Freezing level, -20C and divergence level heights at the storm, the 
+//   storm's top, base and height of max dBZ relative to the freezing 
+//   level, and the fractions and volumes of the storm in the temperature 
+//   regions. Each level is the HIGHEST crossing of its temperature in a 
+//   grid column, so the column is colder than it everywhere above; the 
+//   storm's level is the mean over its projected-area columns. The 
+//   regions are: below the freezing level (above 0C); at or above it 
+//   (below 0C); from the freezing level to the divergence level (the 
+//   mixed-phase layer); at or above the divergence level; and, for 
+//   columns with no temperature, missing. Needs the model temperature 
+//   (model_temp_field_name) in the input volume 
+//   (use_model_data_from_input_volume), on the reflectivity grid.
 //
 // Type: boolean
 
 compute_temp_props = FALSE;
+
+///////////// divergence_level_temp_c /////////////////
+//
+// Temperature of the divergence level (C).
+//
+// The divergence level is the top of the mixed-phase layer, as in ECCO 
+//   (Dixon and Romatschke, 2022, use -25C; the ConvStrat and Ecco default 
+//   is -25C too). Used by compute_temp_props, and stored in the storms 
+//   file.
+//
+// Type: double
+
+divergence_level_temp_c = -25;
 
 ///////////// compute_pid_props ///////////////////////
 //
@@ -1124,22 +1150,57 @@ compute_rotation = FALSE;
 //
 // Option to compute the terrain and data quality properties.
 //
-// Terrain height under the storm, base and top above ground level, 
-//   radar coverage, lowest beam height and beam blockage. Needs 
-//   FIELD_TERRAIN_HT, FIELD_COVERAGE, FIELD_BEAM_HT and FIELD_EXTINCTION.
+// terrain_ht_mean: the mean terrain height under the storm's projected 
+//   area. base_agl, top_agl: the storm base and top above it. 
+//   coverage_frac: the fraction of the storm volume with radar coverage. 
+//   lowest_beam_ht_mean: the mean, over the projected-area columns, of 
+//   the lowest beam height in each column. blocked_frac: the fraction of 
+//   the storm volume whose beam blockage (extinction) exceeds 
+//   blockage_extinction_threshold. Needs FIELD_TERRAIN_HT, 
+//   FIELD_COVERAGE, FIELD_BEAM_HT and FIELD_EXTINCTION; a property whose 
+//   field is missing in a scan is missing.
 //
 // Type: boolean
 
 compute_terrain_props = FALSE;
 
+///////////// blockage_extinction_threshold ///////////
+//
+// Beam blockage above which a grid cell counts as blocked.
+//
+// For blocked_frac (compute_terrain_props): a storm cell counts as 
+//   blocked if its FIELD_EXTINCTION value, the fraction of the beam 
+//   blocked by terrain, is greater than this. The default matches 
+//   RadxCartDP's qpe_max_extinction_fraction. Stored in the storms file.
+//
+// Minimum val: 0
+// Maximum val: 1
+//
+// Type: double
+
+blockage_extinction_threshold = 0.5;
+
 ///////////// store_model_winds ///////////////////////
 //
 // Option to store the model winds at each storm.
 //
-// The mean wind in the steering layer, the 0-6 km shear and the wind 
-//   profile, so that the storms can be retracked from the storms file 
-//   alone. Needs the model winds (model_u_field_name, model_v_field_name) 
-//   in the input volume (use_model_data_from_input_volume).
+// So that the storms can be retracked from the storms file alone. All 
+//   from the grid column nearest the storm's projected area centroid. 
+//   model_u_mean, model_v_mean: the mean wind in the steering layer, 
+//   model_winds_min_altitude_km to model_winds_max_altitude_km, as the 
+//   early storm motion option computes it. shear_0_6km_u, shear_0_6km_v: 
+//   the bulk shear, 0-6 km above ground as nearly as the grid allows. 
+//   With FIELD_TERRAIN_HT listed in ancillary_input_fields, the base of 
+//   the layer is the lowest grid level at or above the terrain with a 
+//   valid wind, and the top is 6 km above the terrain; without it, the 
+//   base is the lowest grid level with a valid wind, and the top 6 km 
+//   above the base. model_wind_terrain_ht and shear_base_ht record the 
+//   layer used. model_u_profile, model_v_profile: U and V at every grid 
+//   level, 2-D columns of the gprops table; the level heights are the 
+//   scan's grid levels. Needs the model winds (model_u_field_name, 
+//   model_v_field_name) in the input volume 
+//   (use_model_data_from_input_volume), on the reflectivity grid; uses 
+//   FIELD_TERRAIN_HT if it is listed.
 //
 // Type: boolean
 
