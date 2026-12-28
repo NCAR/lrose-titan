@@ -59,8 +59,8 @@ instance = "kftg";
 //   and end times set by the user. 
 //
 // RETRACK mode: only the tracking algorithm is rerun, using the 
-//   existing storms files (.storms.nc), for the days from -start to -end 
-//   or the files given with -f.
+//   existing storms files (.titandp.storms.nc), for the days from -start 
+//   to -end or the files given with -f.
 //
 // Type: enum
 // Options:
@@ -1992,15 +1992,15 @@ store_storm_runs = TRUE;
 // RETRACK MODE.
 //
 // In RETRACK mode, TitanDP tracks the storms in existing storms files 
-//   (YYYYMMDD.storms.nc) again, with the tracking params in this file, 
-//   and writes new tracks files. The storms files are only read. The days 
-//   are those from -start to -end in storm_data_dir, or the storms files 
-//   given with -f. Retracking with the params of the real-time run gives 
-//   the real-time tracks file again, apart from the file time and the 
-//   write counter, provided the model data for the early storm motion (if 
-//   used) is still there. With other params it is a tracking sensitivity 
-//   study: give a tag, so several tracks files can exist for one storms 
-//   file.
+//   (YYYYMMDD.titandp.storms.nc) again, with the tracking params in this 
+//   file, and writes new tracks files. The storms files are only read. 
+//   The days are those from -start to -end in storm_data_dir, or the 
+//   storms files given with -f. Retracking with the params of the 
+//   real-time run gives the real-time tracks file again, apart from the 
+//   file time and the write counter, provided the model data for the 
+//   early storm motion (if used) is still there. With other params it is 
+//   a tracking sensitivity study: give a tag, so several tracks files can 
+//   exist for one storms file.
 //
 //======================================================================
  
@@ -2009,10 +2009,10 @@ store_storm_runs = TRUE;
 // Tag for the names of the retracked tracks files.
 //
 // RETRACK mode only. If set, the tracks files are named 
-//   YYYYMMDD.tracks.<tag>.nc and record the tag in their 'tag' attribute. 
-//   If empty, they are named YYYYMMDD.tracks.nc and replace the existing 
-//   tracks files: do not do that for a day TitanDP is still writing. Set 
-//   on the command line with -tag.
+//   YYYYMMDD.titandp.tracks.<tag>.nc and record the tag in their 'tag' 
+//   attribute. If empty, they are named YYYYMMDD.titandp.tracks.nc and 
+//   replace the existing tracks files: do not do that for a day TitanDP 
+//   is still writing. Set on the command line with -tag.
 //
 // Type: string
 
