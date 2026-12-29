@@ -4,17 +4,7 @@ source set_env_vars
 
 cd $PROJ_DIR/params
 
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 00 00 00" -end "2015 06 25 04 00 00" -debug >& /tmp/RadxCartDP.01.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 04 00 00" -end "2015 06 25 08 00 00" -debug >& /tmp/RadxCartDP.02.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 08 00 00" -end "2015 06 25 12 00 00" -debug >& /tmp/RadxCartDP.03.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 12 00 00" -end "2015 06 25 16 00 00" -debug >& /tmp/RadxCartDP.04.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 16 00 00" -end "2015 06 25 20 00 00" -debug >& /tmp/RadxCartDP.05.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 20 00 00" -end "2015 06 26 00 00 00" -debug >& /tmp/RadxCartDP.06.log &
-
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 00 00 00" -end "2015 06 26 04 00 00" -debug >& /tmp/RadxCartDP.11.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 04 00 00" -end "2015 06 26 08 00 00" -debug >& /tmp/RadxCartDP.12.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 08 00 00" -end "2015 06 26 12 00 00" -debug >& /tmp/RadxCartDP.13.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 12 00 00" -end "2015 06 26 16 00 00" -debug >& /tmp/RadxCartDP.14.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 16 00 00" -end "2015 06 26 20 00 00" -debug >& /tmp/RadxCartDP.15.log &
-RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 20 00 00" -end "2015 06 27 00 00 00" -debug >& /tmp/RadxCartDP.16.log &
-
+RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 00 00 00" -end "2015 06 25 12 00 00" -debug >& /tmp/RadxCartDP.01.log &
+RadxCartDP -params RadxCartDP.kftg -start "2015 06 25 12 00 00" -end "2015 06 26 00 00 00" -debug >& /tmp/RadxCartDP.02.log &
+RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 00 00 00" -end "2015 06 26 12 00 00" -debug >& /tmp/RadxCartDP.03.log &
+RadxCartDP -params RadxCartDP.kftg -start "2015 06 26 12 00 00" -end "2015 06 27 00 00 00" -debug >& /tmp/RadxCartDP.04.log &
