@@ -3513,12 +3513,13 @@ symprod_prod_info = {
 //
 // TITAN storms and tracks, read directly from the TitanDP day files 
 //   (YYYYMMDD.titandp.storms.nc and YYYYMMDD.titandp.tracks.nc). IN 
-//   DEVELOPMENT: with titan_active set, the main menu bar has a TITAN 
-//   action that opens the TITAN dialog; the storms and tracks are drawn 
-//   in the plan view, where a track can be selected, and the selected 
-//   track's properties are plotted against time in the time-history 
-//   window (docs/titan/TitanDP_plan.md, section 4). The v5 TITAN files 
-//   are not supported; use Rview for them.
+//   DEVELOPMENT: with titan_active set, the main menu bar has a Titan 
+//   menu that opens the Titan windows (Plan view settings, Track 
+//   selection settings, Time history, Data summary); the storms and 
+//   tracks are drawn in the plan view, where a track can be selected, and 
+//   the selected track's properties are plotted against time in the 
+//   time-history window (docs/titan/TitanDP_plan.md, section 4). The v5 
+//   TITAN files are not supported; use Rview for them.
 //
 //======================================================================
  
@@ -3526,8 +3527,8 @@ symprod_prod_info = {
 //
 // Activate the TITAN storm and track display.
 //
-// If TRUE, the main menu bar has a TITAN action, which opens the TITAN 
-//   dialog, and the storms and tracks in titan_data_dir are read and 
+// If TRUE, the main menu bar has a Titan menu, which opens the Titan 
+//   windows, and the storms and tracks in titan_data_dir are read and 
 //   drawn in the plan view. If FALSE, no TITAN data are read and the 
 //   other titan_* params have no effect.
 //
@@ -3543,7 +3544,7 @@ titan_active = TRUE;
 //   titan_active is TRUE. The days read are those the timeline covers, 
 //   from 2 hours before its start, so that near 00 UTC the previous day 
 //   supplies the overlap scans at the start of the day file. The 
-//   directory can also be changed in the TITAN dialog.
+//   directory can also be changed in the Titan Data summary window.
 //
 // Type: string
 
@@ -3584,7 +3585,7 @@ titan_debug = FALSE;
 //
 // Show the TITAN storms and tracks in the plan view.
 //
-// Can be changed in the TITAN dialog (Plan view tab).
+// Can be changed in the Titan Plan view settings window.
 //
 // Type: boolean
 
@@ -3782,14 +3783,72 @@ titan_plot_forecast_vectors = TRUE;
 //
 // Empty for none. 'track_numbers': complex/simple track numbers. 
 //   'speed': the smoothed speed (km/hr; '*' if the forecast is not 
-//   valid). Otherwise the name of any storm column the TITAN dialog lists 
-//   (Data tab), with the index of a 2-D column in brackets, for example 
-//   'dbz_max', 'dp_zdr_col_ht' or 'pid_vol_frac[4]'. Chosen in the TITAN 
-//   dialog (Plan view tab).
+//   valid). Otherwise the name of any storm column the Titan Data summary 
+//   window lists, with the index of a 2-D column in brackets, for example 
+//   'dbz_max', 'dp_zdr_col_ht' or 'pid_vol_frac[4]'. Chosen in the Titan 
+//   Plan view settings window, which offers titan_annotation_choices 
+//   first.
 //
 // Type: string
 
 titan_annotation = "speed";
+
+///////////// titan_annotation_choices ////////////////
+//
+// The annotation choices offered first in the Titan Plan view settings 
+//   window.
+//
+// name: as titan_annotation spells it: 'track_numbers', 'speed', or a 
+//   storm column, with the index of a 2-D column in brackets, for example 
+//   'pid_vol_frac[4]'. label: the text shown in the list; empty for the 
+//   name, with the column's units. The list is: None, these choices, then 
+//   every storm column of the files, by name. A choice whose column the 
+//   files lack is marked '(not in the files)'; it draws no annotation.
+//
+// Type: struct
+//   typedef struct {
+//      string name;
+//      string label;
+//   }
+//
+// 1D array - variable length.
+
+titan_annotation_choices = {
+  {
+    name = "track_numbers",
+    label = "Track numbers"
+  }
+  ,
+  {
+    name = "speed",
+    label = "Speed (km/hr)"
+  }
+  ,
+  {
+    name = "dbz_max",
+    label = "Max dBZ"
+  }
+  ,
+  {
+    name = "top",
+    label = "Tops (km)"
+  }
+  ,
+  {
+    name = "vil_from_maxz",
+    label = "VIL (kg/m2)"
+  }
+  ,
+  {
+    name = "volume",
+    label = "Volume (km3)"
+  }
+  ,
+  {
+    name = "proj_area",
+    label = "Area (km2)"
+  }
+};
 
 ///////////// titan_annotation_font_size //////////////
 //
@@ -3893,11 +3952,11 @@ titan_line_width = 1;
 // What a selected track includes.
 //
 // A track is selected by clicking on a storm of the current scan in the 
-//   plan view, or from the track table in the TITAN dialog (Selection 
-//   tab). TITAN_TRACK_COMPLEX: every simple track of the storm's complex 
-//   track. TITAN_TRACK_SIMPLE: the storm's simple track only. 
-//   TITAN_TRACK_PARTIAL: as Rview's partial track, the simple tracks of 
-//   the family within titan_partial_past_secs before and 
+//   plan view, or from the track table in the Titan Track selection 
+//   settings window. TITAN_TRACK_COMPLEX: every simple track of the 
+//   storm's complex track. TITAN_TRACK_SIMPLE: the storm's simple track 
+//   only. TITAN_TRACK_PARTIAL: as Rview's partial track, the simple 
+//   tracks of the family within titan_partial_past_secs before and 
 //   titan_partial_future_secs after the current scan that are connected 
 //   to the storm's simple track through mergers and splits in that 
 //   period; it follows the current scan as time moves.
@@ -3934,7 +3993,7 @@ titan_partial_future_secs = 1800;
 //   the point, else the storm whose projected-area centroid is nearest, 
 //   within a few pixels; a click away from any storm leaves the selection 
 //   as it is. The click report works as before. Can be changed in the 
-//   TITAN dialog (Selection tab).
+//   Titan Track selection settings window.
 //
 // Type: boolean
 
@@ -3987,9 +4046,9 @@ titan_selected_extra_width = 1;
 // TITAN TIME HISTORY.
 //
 // The time-history window shows the selected track over its life: a 
-//   vertical stack of panels sharing the time axis, opened from the TITAN 
-//   dialog (Selection tab). The panels set here are the ones it starts 
-//   with; its Panels menu changes them while Lucid runs.
+//   vertical stack of panels sharing the time axis, opened from the Titan 
+//   menu (Time history). The panels set here are the ones it starts with; 
+//   its Panels menu changes them while Lucid runs.
 //
 //======================================================================
  
@@ -4000,9 +4059,9 @@ titan_selected_extra_width = 1;
 // type:
 //   TITAN_PANEL_TIME_SERIES: the time series of one or more storm 
 //   columns.
-//   TITAN_PANEL_TIME_HEIGHT: a layer column (as the TITAN dialog's Data 
-//   tab lists them) as a colour image of time against height, with traces 
-//   of storm columns over it.
+//   TITAN_PANEL_TIME_HEIGHT: a layer column (as the Titan Data summary 
+//   window lists them) as a colour image of time against height, with 
+//   traces of storm columns over it.
 //   TITAN_PANEL_DISTRIBUTION: a 2-D storm column (pid_vol_frac, 
 //   echo_type_vol_frac, <field>_hist_vol, ...) or dbz_hist, the 
 //   reflectivity histogram, as the fraction of the volume in each class 
