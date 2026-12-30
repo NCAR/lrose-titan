@@ -1,4 +1,3 @@
-Lucid version: v0.5(Nov-2026)
 /**********************************************************************
  * TDRP params for Lucid
  **********************************************************************/
@@ -33,7 +32,11 @@ Lucid version: v0.5(Nov-2026)
 // 	<OVERLAYS> - range rings, labels, and other plot overlays
 // 	<RENDERING> - contours, overlay fields, and rendering details
 // 	<SYMBOLIC_PRODUCTS> - symbolic-product retrieval and rendering
-// 	<TERRAIN> - terrain and land-use data
+// 	<TITAN> - TITAN storms and tracks, from TitanDP files
+// 	<TERRAIN> - terrain heights, for the vertical section and the 
+//   plan-view mask
+// 	<BASEMAP> - the basemap beneath all fields (CIDD's land use)
+// 	<IMAGE_FIELDS> - drawing and reporting image (RGBA) fields
 // 	<WINDS> - gridded wind fields and rendering
 // 	<IMAGE_GENERATION> - automatic image output and vertical-section 
 //   specifications.
@@ -93,7 +96,7 @@ register_with_procmap = FALSE;
 //
 // Type: string
 
-instance = "test";
+instance = "kftg";
 
 ///////////// top_level_cache_dir /////////////////////
 //
@@ -184,7 +187,7 @@ start_mode = MODE_ARCHIVE;
 //
 // Type: string
 
-archive_start_time = "2015 06 26 00 03 00";
+archive_start_time = "2015 06 26 00 15 00";
 
 //======================================================================
 //
@@ -262,42 +265,725 @@ color_scale_urls = "/home/dixon/git/lrose-displays/color_scales";
 // 1D array - variable length.
 
 fields = {
-  { "main", "CART_KFTG_DBZ", "CART_KFTG_DBZ", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "DBZ", "dbz.colors", "dBZ", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "CART_KFTG_VEL", "CART_KFTG_VEL", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "VEL", "vel.colors", "m/s", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "CART_KFTG_WIDTH", "CART_KFTG_WIDTH", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "WIDTH", "width.colors", "m/s", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "CART_KFTG_ZDR", "CART_KFTG_ZDR", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "ZDR", "zdr.colors", "dB", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "CART_KFTG_PHIDP", "CART_KFTG_PHIDP", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "PHIDP", "phidp.colors", "deg", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "CART_KFTG_RHOHV", "CART_KFTG_RHOHV", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "RHOHV", "rhohv.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RADIAL_KFTG_DBZ", "RADIAL_KFTG_DBZ", "/home/dixon/data/TitanDP/cfradial/kftg/moments", "DBZ", "dbz.colors", "dBZ", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RADIAL_KFTG_VEL", "RADIAL_KFTG_VEL", "/home/dixon/data/TitanDP/cfradial/kftg/moments", "VEL", "vel.colors", "m/s", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RADIAL_KFTG_WIDTH", "RADIAL_KFTG_WIDTH", "/home/dixon/data/TitanDP/cfradial/kftg/moments", "WIDTH", "width.colors", "m/s", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RADIAL_KFTG_ZDR", "RADIAL_KFTG_ZDR", "/home/dixon/data/TitanDP/cfradial/kftg/moments", "ZDR", "zdr.colors", "dB", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RADIAL_KFTG_PHIDP", "RADIAL_KFTG_PHIDP", "/home/dixon/data/TitanDP/cfradial/kftg/moments", "PHIDP", "phidp.colors", "deg", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RADIAL_KFTG_RHOHV", "RADIAL_KFTG_RHOHV", "/home/dixon/data/TitanDP/cfradial/kftg/moments", "RHOHV", "rhohv.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "KDP", "KDP", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "KDP", "kdp.colors", "deg/km", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "PID", "PID", "mdvp::vsect_disable_interp//localhost:0:/home/dixon/data/TitanDP/mdv/radarCart/kftg", "PID", "pid.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RATE_ZR", "RATE_ZR", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "RATE_ZR", "precip.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RATE_HYBRID", "RATE_HYBRID", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "RATE_HYBRID", "precip.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "QPE_ZR", "QPE_ZR", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "QPE_ZR", "precip.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "QPE_HYBRID", "QPE_HYBRID", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "QPE_HYBRID", "precip.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "Extinct", "Extinct", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "Extinction", "fraction.colors", "m", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "TerrainHt", "TerrainHt", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "TerrainHt", "terrain_front.colors", "m", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "TEMP", "TEMP", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "TEMP", "temp.colors", "C", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "RH", "RH", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "RH", "rh.colors", "%", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "orig-temp", "orig-temp", "/home/dixon/data/TitanDP/mdv/ruc", "TMP", "temp.colors", "C", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "orig-RH", "orig-RH", "/home/dixon/data/TitanDP/mdv/ruc", "RH", "rh.colors", "%", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "BEAM_HT", "BEAM_HT", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "BeamHt", "height.colors", "km", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "SLANT_RANGE", "SLANT_RANGE", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "SlantRange", "number_250.colors", "km", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "main", "COVERAGE", "COVERAGE", "/home/dixon/data/TitanDP/mdv/radarCart/kftg", "Coverage", "coverage.colors", "-", -5, 80, 5, POLYGONS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE},
-  { "", "=========", "========", "/home/dixon/data/TitanDP/junk", "junk", "none.colors", "m", -5, 80, 5, FILLED_CONTOURS, FALSE, TRUE, FALSE, FALSE, FALSE, FALSE}
+  {
+    group_name = "main",
+    button_label = "CART_KFTG_DBZ",
+    legend_label = "CART_KFTG_DBZ",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "DBZ",
+    color_map = "dbz.colors",
+    field_units = "dBZ",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "CART_KFTG_VEL",
+    legend_label = "CART_KFTG_VEL",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "VEL",
+    color_map = "vel.colors",
+    field_units = "m/s",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "CART_KFTG_WIDTH",
+    legend_label = "CART_KFTG_WIDTH",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "WIDTH",
+    color_map = "width.colors",
+    field_units = "m/s",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "CART_KFTG_ZDR",
+    legend_label = "CART_KFTG_ZDR",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "ZDR",
+    color_map = "zdr.colors",
+    field_units = "dB",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "CART_KFTG_PHIDP",
+    legend_label = "CART_KFTG_PHIDP",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "PHIDP",
+    color_map = "phidp.colors",
+    field_units = "deg",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "CART_KFTG_RHOHV",
+    legend_label = "CART_KFTG_RHOHV",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "RHOHV",
+    color_map = "rhohv.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RADIAL_KFTG_DBZ",
+    legend_label = "RADIAL_KFTG_DBZ",
+    url = "/home/dixon/data/TitanDP/cfradial/kftg/moments",
+    field_name = "DBZ",
+    color_map = "dbz.colors",
+    field_units = "dBZ",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RADIAL_KFTG_VEL",
+    legend_label = "RADIAL_KFTG_VEL",
+    url = "/home/dixon/data/TitanDP/cfradial/kftg/moments",
+    field_name = "VEL",
+    color_map = "vel.colors",
+    field_units = "m/s",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RADIAL_KFTG_WIDTH",
+    legend_label = "RADIAL_KFTG_WIDTH",
+    url = "/home/dixon/data/TitanDP/cfradial/kftg/moments",
+    field_name = "WIDTH",
+    color_map = "width.colors",
+    field_units = "m/s",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RADIAL_KFTG_ZDR",
+    legend_label = "RADIAL_KFTG_ZDR",
+    url = "/home/dixon/data/TitanDP/cfradial/kftg/moments",
+    field_name = "ZDR",
+    color_map = "zdr.colors",
+    field_units = "dB",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RADIAL_KFTG_PHIDP",
+    legend_label = "RADIAL_KFTG_PHIDP",
+    url = "/home/dixon/data/TitanDP/cfradial/kftg/moments",
+    field_name = "PHIDP",
+    color_map = "phidp.colors",
+    field_units = "deg",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RADIAL_KFTG_RHOHV",
+    legend_label = "RADIAL_KFTG_RHOHV",
+    url = "/home/dixon/data/TitanDP/cfradial/kftg/moments",
+    field_name = "RHOHV",
+    color_map = "rhohv.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "KDP",
+    legend_label = "KDP",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "KDP",
+    color_map = "kdp.colors",
+    field_units = "deg/km",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "PID",
+    legend_label = "PID",
+    url = "mdvp::vsect_disable_interp//localhost:0:/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "PID",
+    color_map = "pid.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RATE_ZR",
+    legend_label = "RATE_ZR",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "RATE_ZR",
+    color_map = "precip.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RATE_HYBRID",
+    legend_label = "RATE_HYBRID",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "RATE_HYBRID",
+    color_map = "precip.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "QPE_ZR",
+    legend_label = "QPE_ZR",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "QPE_ZR",
+    color_map = "precip.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "QPE_HYBRID",
+    legend_label = "QPE_HYBRID",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "QPE_HYBRID",
+    color_map = "precip.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "Extinct",
+    legend_label = "Extinct",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "Extinction",
+    color_map = "fraction.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "TerrainHt",
+    legend_label = "TerrainHt",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "TerrainHt",
+    color_map = "terrain_front.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "TEMP",
+    legend_label = "TEMP",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "TEMP",
+    color_map = "temp.colors",
+    field_units = "C",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "RH",
+    legend_label = "RH",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "RH",
+    color_map = "rh.colors",
+    field_units = "%",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "orig-temp",
+    legend_label = "orig-temp",
+    url = "/home/dixon/data/TitanDP/mdv/ruc",
+    field_name = "TMP",
+    color_map = "temp.colors",
+    field_units = "C",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "orig-RH",
+    legend_label = "orig-RH",
+    url = "/home/dixon/data/TitanDP/mdv/ruc",
+    field_name = "RH",
+    color_map = "rh.colors",
+    field_units = "%",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "BEAM_HT",
+    legend_label = "BEAM_HT",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "BeamHt",
+    color_map = "height.colors",
+    field_units = "km",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "SLANT_RANGE",
+    legend_label = "SLANT_RANGE",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "SlantRange",
+    color_map = "number_250.colors",
+    field_units = "km",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "main",
+    button_label = "COVERAGE",
+    legend_label = "COVERAGE",
+    url = "/home/dixon/data/TitanDP/mdv/radarCart/kftg",
+    field_name = "Coverage",
+    color_map = "coverage.colors",
+    field_units = "-",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = POLYGONS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
+  ,
+  {
+    group_name = "",
+    button_label = "=========",
+    legend_label = "========",
+    url = "/home/dixon/data/TitanDP/junk",
+    field_name = "junk",
+    color_map = "none.colors",
+    field_units = "m",
+    contour_low = -5,
+    contour_high = 80,
+    contour_interval = 5,
+    render_mode = FILLED_CONTOURS,
+    overlay_line_contours = FALSE,
+    display_in_menu = TRUE,
+    background_render = FALSE,
+    composite_mode = FALSE,
+    auto_scale = FALSE,
+    auto_render = FALSE
+  }
 };
 
 ///////////// replace_underscores /////////////////////
@@ -320,18 +1006,6 @@ replace_underscores = TRUE;
 //
 //======================================================================
  
-///////////// check_data_times ////////////////////////
-//
-// Used to reject 'out of date' data.
-//
-// Set this param to TRUE to check and reject for rendering any data 
-//   that falls outside the movie frame interval + the 
-//   slop/stretch_factor.
-//
-// Type: boolean
-
-check_data_times = FALSE;
-
 ///////////// time_search_stretch_factor //////////////
 //
 // Sets the allowable time error for data to appear in movie frames.
@@ -379,16 +1053,6 @@ gather_data_mode = FIRST_BEFORE_END_OF_FRAME;
 
 update_interval = 60;
 
-///////////// datamap_host ////////////////////////////
-//
-// DataMapper Host.
-//
-// Host on which the DataMapper app is running.
-//
-// Type: string
-
-datamap_host = "";
-
 ///////////// data_timeout_secs ///////////////////////
 //
 // Number of seconds to wait for data to come in before giving up.
@@ -419,28 +1083,6 @@ request_compressed_data = TRUE;
 // Type: boolean
 
 request_gzip_vol_compression = FALSE;
-
-///////////// forecast_interval_hours /////////////////
-//
-// This parameter sets the maximum number of hours in the future a user 
-//   can select from the quick forecast menu.
-//
-// See SHOW_FORECAST_MENU menu bar button.
-//
-// Type: double
-
-forecast_interval_hours = 24;
-
-///////////// past_interval_hours /////////////////////
-//
-// The maximum number of hours in the PAST a user can selectfrom the 
-//   quick forecast menu.
-//
-// See SHOW_PAST_MENU menu bar button.
-//
-// Type: double
-
-past_interval_hours = 96;
 
 ///////////// clip_to_current_zoom_on_mdv_request /////
 //
@@ -533,16 +1175,6 @@ http_proxy_url = "";
 //
 //======================================================================
  
-///////////// station_loc_url /////////////////////////
-//
-// Full Path File name or http URL to a station data file.
-//
-// The format of each line is:  ID, LAT, LON, ALT(m), TYPE.
-//
-// Type: string
-
-station_loc_url = "";
-
 ///////////// field_data_queue_max_size ///////////////
 //
 // Maximum size of the field data queue.
@@ -619,17 +1251,126 @@ maps_enabled_at_startup = TRUE;
 // 1D array - variable length.
 
 maps = {
-  { "PECAN", "PECAN", "pecan_domain.map", 1, 0, 1000000, "orange", TRUE},
-  { "Counties", "Counties", "us_counties.map", 1, 0, 10000, "brown4", FALSE},
-  { "States", "States", "usa.map", 1, 0, 10000, "blue", TRUE},
-  { "ihwys", "ihwys", "conus_interstates.map", 1, 0, 10000, "gray", TRUE},
-  { "ushwys", "ushwys", "conus_ushwys.map", 1, 0, 10000, "darkblue", FALSE},
-  { "SPOL", "SPOL", "spol_pecan.map", 1, 0, 10000, "white", TRUE},
-  { "NEXRADS", "NEXRADS", "nexrads.map", 1, 0, 10000, "white", TRUE},
-  { "PISA", "PISA", "pecan_pisa.map", 1, 0, 10000, "orange", TRUE},
-  { "SPOL-KDDC", "SPOL-KDDC", "spol_kddc_compare.map", 1, 0, 10000, "white", FALSE},
-  { "CHILL", "CHILL", "chill.map", 1, 0, 10000, "cyan", FALSE},
-  { "RADARS_CIRC", "RADAR_CIRC", "radar_circles.map", 1, 0, 10000, "orange", FALSE}
+  {
+    map_code = "PECAN",
+    control_label = "PECAN",
+    map_file_name = "pecan_domain.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 1000000,
+    color = "orange",
+    on_at_startup = TRUE
+  }
+  ,
+  {
+    map_code = "Counties",
+    control_label = "Counties",
+    map_file_name = "us_counties.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "brown4",
+    on_at_startup = FALSE
+  }
+  ,
+  {
+    map_code = "States",
+    control_label = "States",
+    map_file_name = "usa.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "blue",
+    on_at_startup = TRUE
+  }
+  ,
+  {
+    map_code = "ihwys",
+    control_label = "ihwys",
+    map_file_name = "conus_interstates.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "gray",
+    on_at_startup = TRUE
+  }
+  ,
+  {
+    map_code = "ushwys",
+    control_label = "ushwys",
+    map_file_name = "conus_ushwys.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "darkblue",
+    on_at_startup = FALSE
+  }
+  ,
+  {
+    map_code = "SPOL",
+    control_label = "SPOL",
+    map_file_name = "spol_pecan.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "white",
+    on_at_startup = TRUE
+  }
+  ,
+  {
+    map_code = "NEXRADS",
+    control_label = "NEXRADS",
+    map_file_name = "nexrads.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "white",
+    on_at_startup = TRUE
+  }
+  ,
+  {
+    map_code = "PISA",
+    control_label = "PISA",
+    map_file_name = "pecan_pisa.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "orange",
+    on_at_startup = TRUE
+  }
+  ,
+  {
+    map_code = "SPOL-KDDC",
+    control_label = "SPOL-KDDC",
+    map_file_name = "spol_kddc_compare.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "white",
+    on_at_startup = FALSE
+  }
+  ,
+  {
+    map_code = "CHILL",
+    control_label = "CHILL",
+    map_file_name = "chill.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "cyan",
+    on_at_startup = FALSE
+  }
+  ,
+  {
+    map_code = "RADARS_CIRC",
+    control_label = "RADAR_CIRC",
+    map_file_name = "radar_circles.map",
+    line_width = 1,
+    detail_thresh_min = 0,
+    detail_thresh_max = 10000,
+    color = "orange",
+    on_at_startup = FALSE
+  }
 };
 
 ///////////// maps_font_size //////////////////////////
@@ -801,26 +1542,6 @@ proj_pole_is_north = TRUE;
 
 use_cosine_correction = TRUE;
 
-///////////// report_clicks_in_degM_and_nm ////////////
-//
-// Report click position in degrees magnetic and nautical miles.
-//
-// By default distance are in km and bearings in deg T.
-//
-// Type: boolean
-
-report_clicks_in_degM_and_nm = FALSE;
-
-///////////// magnetic_variation_deg //////////////////
-//
-// Set the magnetic variation for the display location.
-//
-// Variation is true minus magnetic.
-//
-// Type: double
-
-magnetic_variation_deg = 0;
-
 //======================================================================
 //
 // </PROJECTION>.
@@ -947,43 +1668,6 @@ movie_min_dwell_msecs = 30;
 
 movie_max_dwell_msecs = 500;
 
-///////////// reset_frames ////////////////////////////
-//
-// Forces reload of all data every time the movie frames rotate one old 
-//   frame out and generate a new frame.
-//
-// If TRUE, this will slow down data gathering for movie rendering.
-//
-// Type: boolean
-
-reset_frames = FALSE;
-
-///////////// movie_magnify_factor ////////////////////
-//
-// When a Forecast hour is chosen, magnify the time interval by this 
-//   factor.
-//
-// This adjusts the frame time_interval to be more appropriate for 
-//   forecast (model) data, which is often output on a more coarse time 
-//   interval. When 'Now' is selected the magnification is undone.
-//
-// Type: double
-
-movie_magnify_factor = 1;
-
-///////////// moviestart_time_format //////////////////
-//
-// Set the format for the time string in the movie start time text field 
-//   of the movie pop-up window.
-//
-// This is set separately from the general time string because you 
-//   generally don't want any extra text and want to display things in an 
-//   order that allows for easier entry.
-//
-// Type: string
-
-moviestart_time_format = "%H:%M %m/%d/%Y";
-
 ///////////// climo_mode //////////////////////////////
 //
 // Sets the interval over which the climatology is computed.
@@ -1021,17 +1705,6 @@ climo_max_time_span_days = 365;
 // Type: double
 
 climo_frame_span_mins = 10;
-
-///////////// redraw_interval /////////////////////////
-//
-// Number of milliseconds between checks for images needing redrawn.
-//
-// Set this lower on faster hardware - Recommended 50-250. This sets the 
-//   ultimate speed of the movie looping.
-//
-// Type: int
-
-redraw_interval = 100;
 
 //======================================================================
 //
@@ -1072,11 +1745,50 @@ redraw_interval = 100;
 // 1D array - variable length.
 
 zoom_levels = {
-  { "100km", -100, -100, 100, 100, ZOOM_LIMITS_IN_KM},
-  { "150km", -150, -150, 150, 150, ZOOM_LIMITS_IN_KM},
-  { "200km", -200, -200, 200, 200, ZOOM_LIMITS_IN_KM},
-  { "250km", -250, -250, 250, 250, ZOOM_LIMITS_IN_KM},
-  { "500km", -500, -500, 500, 500, ZOOM_LIMITS_IN_KM}
+  {
+    label = "100km",
+    min_x = -100,
+    min_y = -100,
+    max_x = 100,
+    max_y = 100,
+    units = ZOOM_LIMITS_IN_KM
+  }
+  ,
+  {
+    label = "150km",
+    min_x = -150,
+    min_y = -150,
+    max_x = 150,
+    max_y = 150,
+    units = ZOOM_LIMITS_IN_KM
+  }
+  ,
+  {
+    label = "200km",
+    min_x = -200,
+    min_y = -200,
+    max_x = 200,
+    max_y = 200,
+    units = ZOOM_LIMITS_IN_KM
+  }
+  ,
+  {
+    label = "250km",
+    min_x = -250,
+    min_y = -250,
+    max_x = 250,
+    max_y = 250,
+    units = ZOOM_LIMITS_IN_KM
+  }
+  ,
+  {
+    label = "500km",
+    min_x = -500,
+    min_y = -500,
+    max_x = 500,
+    max_y = 500,
+    units = ZOOM_LIMITS_IN_KM
+  }
 };
 
 ///////////// start_zoom_label ////////////////////////
@@ -1451,22 +2163,6 @@ horiz_color_scale_width = 60;
 
 label_time_format = "%m/%d/%Y %H:%M:%S";
 
-///////////// layer_legends_on ////////////////////////
-//
-// Plot a Legend for each Grid overlay.
-//
-// Type: boolean
-
-layer_legends_on = TRUE;
-
-///////////// cont_legends_on /////////////////////////
-//
-// Plot a Legend for each Contour overlay.
-//
-// Type: boolean
-
-cont_legends_on = TRUE;
-
 ///////////// wind_legends_on /////////////////////////
 //
 // Plot a Legend for each Wind overlay.
@@ -1532,24 +2228,6 @@ horiz_right_margin = 6;
 // Type: int
 
 horiz_title_text_margin = 6;
-
-///////////// horiz_legend_text_margin ////////////////
-//
-// Width of legend text margin (pixels).
-//
-// Size of legend test margin for horiz window.
-//
-// Type: int
-
-horiz_legend_text_margin = 5;
-
-///////////// horiz_legend_color //////////////////////
-//
-// Color for legends in horizontal plot.
-//
-// Type: string
-
-horiz_legend_color = "white";
 
 ///////////// horiz_axis_text_margin //////////////////
 //
@@ -1663,8 +2341,27 @@ horiz_grids_on_at_startup = FALSE;
 //     LEGEND_TOP_RIGHT
 //     LEGEND_BOTTOM_LEFT
 //     LEGEND_BOTTOM_RIGHT
+//     LEGEND_NONE
 
 horiz_main_legend_pos = LEGEND_TOP_LEFT;
+
+///////////// horiz_legend_text_margin ////////////////
+//
+// Width of legend text margin (pixels).
+//
+// Size of legend test margin for horiz window.
+//
+// Type: int
+
+horiz_legend_text_margin = 5;
+
+///////////// horiz_legend_color //////////////////////
+//
+// Color for legends in horizontal plot.
+//
+// Type: string
+
+horiz_legend_color = "white";
 
 //======================================================================
 //
@@ -2012,6 +2709,7 @@ vsection_distance_grid_on_at_startup = TRUE;
 //     LEGEND_TOP_RIGHT
 //     LEGEND_BOTTOM_LEFT
 //     LEGEND_BOTTOM_RIGHT
+//     LEGEND_NONE
 
 vsection_main_legend_pos = LEGEND_TOP_LEFT;
 
@@ -2143,7 +2841,14 @@ time_tick_color = "yellow";
 // Type: string
 // 1D array - variable length.
 
-time_tick_colors = { "cyan", "yellow", "magenta", "green", "red", "blue" };
+time_tick_colors = {
+ "cyan",
+ "yellow",
+ "magenta",
+ "green",
+ "red",
+ "blue"
+};
 
 //======================================================================
 //
@@ -2209,8 +2914,17 @@ plot_fixed_rings_at_added_locations = FALSE;
 // 1D array - variable length.
 
 fixed_ring_locations = {
-  { "radar1", 40, -105},
-  { "radar2", 38, -98}
+  {
+    label = "radar1",
+    latitude_deg = 40,
+    longitude_deg = -105
+  }
+  ,
+  {
+    label = "radar2",
+    latitude_deg = 38,
+    longitude_deg = -98
+  }
 };
 
 ///////////// plot_range_rings_from_data //////////////
@@ -2280,14 +2994,6 @@ azimuth_lines_spacing_deg = 30;
 
 horiz_frame_label = "PECAN 2015";
 
-///////////// no_data_message /////////////////////////
-//
-// Message to display when no data is found.
-//
-// Type: string
-
-no_data_message = "NO DATA FOUND (in this area at the selected time)";
-
 //======================================================================
 //
 // </OVERLAYS>.
@@ -2308,33 +3014,6 @@ no_data_message = "NO DATA FOUND (in this area at the selected time)";
 //
 //======================================================================
  
-///////////// contour_fields //////////////////////////
-//
-// Fields to be contoured.
-//
-// /nfield_name: name of field in GRIDS list. /ncolor: color for contour 
-//   lines. /non_at_startup: field on when app starts./n.
-//
-// Type: struct
-//   typedef struct {
-//      string field_name;
-//      string color;
-//      boolean on_at_startup;
-//   }
-//
-// 1D array - variable length.
-
-contour_fields = {
-};
-
-///////////// label_contours //////////////////////////
-//
-// Set to TRUE to have numeric labels on line contours.
-//
-// Type: boolean
-
-label_contours = FALSE;
-
 ///////////// contour_line_width //////////////////////
 //
 // Width of contour lines.
@@ -2342,74 +3021,6 @@ label_contours = FALSE;
 // Type: int
 
 contour_line_width = 1;
-
-///////////// smooth_contours /////////////////////////
-//
-// Apply smoothing to data grids before contouring.
-//
-// 0 = Off, 1 = single pass, 2 = double pass.
-//
-// Type: int
-
-smooth_contours = 0;
-
-///////////// use_alt_contours ////////////////////////
-//
-// Use Alternate (Mdvx) Contouring Routines.
-//
-// Slower - Nicer labeling - Less smooth. Warning - Does not work 
-//   correctly when data and display origins are different. Works fine in 
-//   lat/lon projections.
-//
-// Type: boolean
-
-use_alt_contours = FALSE;
-
-///////////// add_noise ///////////////////////////////
-//
-// Add 1 part in 250 Noise to help smooth contours.
-//
-// Type: boolean
-
-add_noise = FALSE;
-
-///////////// special_contour_value ///////////////////
-//
-// Specify special contour value.
-//
-// Contours at this value will have a wider line.
-//
-// Type: double
-
-special_contour_value = 0.25;
-
-///////////// map_bad_to_min_value ////////////////////
-//
-// Contour the bad value, by setting bad cells to have min value in 
-//   data.
-//
-// Sometimes, for CONTOURING it is useful to make the assumption that 
-//   the bad and/or missing values should be considered at the minimum of 
-//   the dynamic range of the data. i.e. if you want bad contoured, set 
-//   this to TRUE.
-//
-// Type: boolean
-
-map_bad_to_min_value = FALSE;
-
-///////////// map_missing_to_min_value ////////////////
-//
-// Contour the missing value, by setting missing cells to have min value 
-//   in data.
-//
-// Sometimes, for CONTOURING it is useful to make the assumption that 
-//   the missing and/or missing values should be considered at the minimum 
-//   of the dynamic range of the data. i.e. if you want missing contoured, 
-//   set this to TRUE.
-//
-// Type: boolean
-
-map_missing_to_min_value = FALSE;
 
 //======================================================================
 //
@@ -2512,9 +3123,20 @@ scale_constant = -1;
 // 1D array - fixed length - 3 elements.
 
 product_adjustments = {
-  { 50, 3},
-  { 200, 2},
-  { 400, 1}
+  {
+    threshold = 50,
+    font_index_adj = 3
+  }
+  ,
+  {
+    threshold = 200,
+    font_index_adj = 2
+  }
+  ,
+  {
+    threshold = 400,
+    font_index_adj = 1
+  }
 };
 
 //======================================================================
@@ -2670,22 +3292,213 @@ symprod_gzip_requests = FALSE;
 // 1D array - variable length.
 
 symprod_prod_info = {
-  { "RHI-spol", "spdbp:Rhi2Symprod:ticks//front.eol.ucar.edu:8080:pecan/spdb/spol/rhi/sband?use_http=true", 0, SYMPROD_RENDER_ALL_VALID, FALSE, 20, 10, 0.4, FALSE, FALSE},
-  { "METARS-simple", "spdbp:Metar2Symprod:simple//front.eol.ucar.edu:8080:pecan/spdb/metar?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 90, 0, 0, FALSE, FALSE},
-  { "METARS-full", "spdbp:Metar2Symprod:labels//front.eol.ucar.edu:8080:pecan/spdb/metar?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 90, 0, 0, FALSE, FALSE},
-  { "MADIS-simple", "spdbp:Metar2Symprod:simple//front.eol.ucar.edu:8080:pecan/spdb/madis?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 90, 0, 0, FALSE, FALSE},
-  { "MADIS-full", "spdbp:Metar2Symprod:labels//front.eol.ucar.edu:8080:pecan/spdb/madis?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 90, 0, 0, FALSE, FALSE},
-  { "KSMeso-simple", "spdbp:Metar2Symprod:simple//front.eol.ucar.edu:8080:pecan/spdb/KSMeso?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 90, 0, 0, FALSE, FALSE},
-  { "KSMeso-full", "spdbp:Metar2Symprod:labels//front.eol.ucar.edu:8080:pecan/spdb/KSMeso?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 90, 0, 0, FALSE, FALSE},
-  { "NLDN-15", "spdbp:Ltg2Symprod://front.eol.ucar.edu:8080:pecan/spdb/ltg/nldn?use_http=true", 0, SYMPROD_RENDER_ALL_BEFORE_DATA_TIME, FALSE, 15, 0, 0, FALSE, FALSE},
-  { "AcPosn 10-min", "spdbp:AcTrack2Symprod:10_min//front.eol.ucar.edu:8080:pecan/spdb/ac_posn?use_http=true", 0, SYMPROD_RENDER_FIRST_BEFORE_FRAME_TIME, FALSE, 15, 15, 0.4, FALSE, FALSE},
-  { "AcPosn 20-min", "spdbp:AcTrack2Symprod:20_min//front.eol.ucar.edu:8080:pecan/spdb/ac_posn?use_http=true", 0, SYMPROD_RENDER_FIRST_BEFORE_FRAME_TIME, FALSE, 15, 15, 0.4, FALSE, FALSE},
-  { "AcPosn 30-min", "spdbp:AcTrack2Symprod:30_min//front.eol.ucar.edu:8080:pecan/spdb/ac_posn?use_http=true", 0, SYMPROD_RENDER_FIRST_BEFORE_FRAME_TIME, FALSE, 15, 15, 0.4, FALSE, FALSE},
-  { "MobilePosn", "spdbp:AcTrack2Symprod:mobile//front.eol.ucar.edu:8080:pecan/spdb/mobile_posn?use_http=true", 0, SYMPROD_RENDER_ALL_BEFORE_DATA_TIME, FALSE, 60, 60, 0.4, FALSE, FALSE},
-  { "titan-forecast 60-min", "spdbp:Tstorms2Symprod:60min//front.eol.ucar.edu:8080:pecan/spdb/tstorms/mrms_conv?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 20, 0, 0, FALSE, FALSE},
-  { "titan-forecast 120-min", "spdbp:Tstorms2Symprod:120min//front.eol.ucar.edu:8080:pecan/spdb/tstorms/mrms_conv?use_http=true", 0, SYMPROD_RENDER_LATEST_IN_FRAME, FALSE, 20, 0, 0, FALSE, FALSE},
-  { "precip_front_range", "spdbp:Metar2Symprod://front.eol.ucar.edu:8080:pecan/spdb/precip/front_range?use_http=true", 0, SYMPROD_RENDER_ALL_VALID, FALSE, 300, 300, 0, FALSE, FALSE},
-  { "precip_ncdc", "spdbp:Metar2Symprod://front.eol.ucar.edu:8080:pecan/spdb/precip/ncdc?use_http=true", 0, SYMPROD_RENDER_ALL_VALID, FALSE, 300, 300, 0, FALSE, FALSE}
+  {
+    menu_label = "RHI-spol",
+    url = "spdbp:Rhi2Symprod:ticks//front.eol.ucar.edu:8080:pecan/spdb/spol/rhi/sband?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_ALL_VALID,
+    on_by_default = FALSE,
+    minutes_allow_before = 20,
+    minutes_allow_after = 10,
+    text_off_threshold = 0.4,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "METARS-simple",
+    url = "spdbp:Metar2Symprod:simple//front.eol.ucar.edu:8080:pecan/spdb/metar?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 90,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "METARS-full",
+    url = "spdbp:Metar2Symprod:labels//front.eol.ucar.edu:8080:pecan/spdb/metar?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 90,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "MADIS-simple",
+    url = "spdbp:Metar2Symprod:simple//front.eol.ucar.edu:8080:pecan/spdb/madis?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 90,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "MADIS-full",
+    url = "spdbp:Metar2Symprod:labels//front.eol.ucar.edu:8080:pecan/spdb/madis?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 90,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "KSMeso-simple",
+    url = "spdbp:Metar2Symprod:simple//front.eol.ucar.edu:8080:pecan/spdb/KSMeso?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 90,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "KSMeso-full",
+    url = "spdbp:Metar2Symprod:labels//front.eol.ucar.edu:8080:pecan/spdb/KSMeso?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 90,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "NLDN-15",
+    url = "spdbp:Ltg2Symprod://front.eol.ucar.edu:8080:pecan/spdb/ltg/nldn?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_ALL_BEFORE_DATA_TIME,
+    on_by_default = FALSE,
+    minutes_allow_before = 15,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "AcPosn 10-min",
+    url = "spdbp:AcTrack2Symprod:10_min//front.eol.ucar.edu:8080:pecan/spdb/ac_posn?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_FIRST_BEFORE_FRAME_TIME,
+    on_by_default = FALSE,
+    minutes_allow_before = 15,
+    minutes_allow_after = 15,
+    text_off_threshold = 0.4,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "AcPosn 20-min",
+    url = "spdbp:AcTrack2Symprod:20_min//front.eol.ucar.edu:8080:pecan/spdb/ac_posn?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_FIRST_BEFORE_FRAME_TIME,
+    on_by_default = FALSE,
+    minutes_allow_before = 15,
+    minutes_allow_after = 15,
+    text_off_threshold = 0.4,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "AcPosn 30-min",
+    url = "spdbp:AcTrack2Symprod:30_min//front.eol.ucar.edu:8080:pecan/spdb/ac_posn?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_FIRST_BEFORE_FRAME_TIME,
+    on_by_default = FALSE,
+    minutes_allow_before = 15,
+    minutes_allow_after = 15,
+    text_off_threshold = 0.4,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "MobilePosn",
+    url = "spdbp:AcTrack2Symprod:mobile//front.eol.ucar.edu:8080:pecan/spdb/mobile_posn?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_ALL_BEFORE_DATA_TIME,
+    on_by_default = FALSE,
+    minutes_allow_before = 60,
+    minutes_allow_after = 60,
+    text_off_threshold = 0.4,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "titan-forecast 60-min",
+    url = "spdbp:Tstorms2Symprod:60min//front.eol.ucar.edu:8080:pecan/spdb/tstorms/mrms_conv?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 20,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "titan-forecast 120-min",
+    url = "spdbp:Tstorms2Symprod:120min//front.eol.ucar.edu:8080:pecan/spdb/tstorms/mrms_conv?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_LATEST_IN_FRAME,
+    on_by_default = FALSE,
+    minutes_allow_before = 20,
+    minutes_allow_after = 0,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "precip_front_range",
+    url = "spdbp:Metar2Symprod://front.eol.ucar.edu:8080:pecan/spdb/precip/front_range?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_ALL_VALID,
+    on_by_default = FALSE,
+    minutes_allow_before = 300,
+    minutes_allow_after = 300,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
+  ,
+  {
+    menu_label = "precip_ncdc",
+    url = "spdbp:Metar2Symprod://front.eol.ucar.edu:8080:pecan/spdb/precip/ncdc?use_http=true",
+    data_type = 0,
+    render_type = SYMPROD_RENDER_ALL_VALID,
+    on_by_default = FALSE,
+    minutes_allow_before = 300,
+    minutes_allow_after = 300,
+    text_off_threshold = 0,
+    request_data_on_zoom = FALSE,
+    request_data_on_vert_change = FALSE
+  }
 };
 
 //======================================================================
@@ -2696,119 +3509,806 @@ symprod_prod_info = {
  
 //======================================================================
 //
-// <TERRAIN>.
+// <TITAN>.
 //
-// Note: Terrain Fields must be on the same projection as the Display.
+// TITAN storms and tracks, read directly from the TitanDP day files 
+//   (YYYYMMDD.titandp.storms.nc and YYYYMMDD.titandp.tracks.nc). IN 
+//   DEVELOPMENT: with titan_active set, the main menu bar has a TITAN 
+//   action that opens the TITAN dialog; the storms and tracks are drawn 
+//   in the plan view, where a track can be selected, and the selected 
+//   track's properties are plotted against time in the time-history 
+//   window (docs/titan/TitanDP_plan.md, section 4). The v5 TITAN files 
+//   are not supported; use Rview for them.
 //
 //======================================================================
  
-///////////// terrain_active //////////////////////////
+///////////// titan_active ////////////////////////////
 //
-// Is the terrain section active?.
+// Activate the TITAN storm and track display.
+//
+// If TRUE, the main menu bar has a TITAN action, which opens the TITAN 
+//   dialog, and the storms and tracks in titan_data_dir are read and 
+//   drawn in the plan view. If FALSE, no TITAN data are read and the 
+//   other titan_* params have no effect.
 //
 // Type: boolean
 
-terrain_active = TRUE;
+titan_active = TRUE;
 
-///////////// terrain_id_label ////////////////////////
+///////////// titan_data_dir //////////////////////////
 //
-// Label used for legends.
+// Directory of the TitanDP day files. Empty for no TITAN data.
+//
+// A local directory, as TitanDP's storm_data_dir, used when 
+//   titan_active is TRUE. The days read are those the timeline covers, 
+//   from 2 hours before its start, so that near 00 UTC the previous day 
+//   supplies the overlap scans at the start of the day file. The 
+//   directory can also be changed in the TITAN dialog.
 //
 // Type: string
 
-terrain_id_label = "Terrain";
+titan_data_dir = "$(DATA_DIR)/titanDP/kftg/storms";
 
+///////////// titan_max_days //////////////////////////
+//
+// Maximum number of days of TITAN data to read.
+//
+// A long timeline (a climatology, say) would otherwise read many days; 
+//   the latest days are kept.
+//
+// Type: int
+
+titan_max_days = 4;
+
+///////////// titan_check_interval_secs ///////////////
+//
+// Interval for checking the TITAN files for new data (secs).
+//
+// The commit state of each day pair is checked, which is cheap, and the 
+//   days are read again only if a file has changed, so the display 
+//   follows TitanDP in real time.
+//
+// Type: int
+
+titan_check_interval_secs = 10;
+
+///////////// titan_debug /////////////////////////////
+//
+// Print a summary of each TITAN read, with the column catalog.
+//
+// Type: boolean
+
+titan_debug = FALSE;
+
+///////////// titan_show //////////////////////////////
+//
+// Show the TITAN storms and tracks in the plan view.
+//
+// Can be changed in the TITAN dialog (Plan view tab).
+//
+// Type: boolean
+
+titan_show = TRUE;
+
+///////////// titan_scan_search_secs //////////////////
+//
+// How far before a frame to look for its TITAN scan (secs).
+//
+// The storms drawn are those of the scan nearest the frame centre, 
+//   within the frame. If no scan falls within the frame, the latest scan 
+//   before the frame end is used, if it is no more than this long before 
+//   the frame start. Otherwise no storms are drawn.
+//
+// Type: int
+
+titan_scan_search_secs = 600;
+
+///////////// titan_frames_from_scans /////////////////
+//
+// Make the time controller's frames from the TITAN scans.
+//
+// With titan_active, the time controller has a 'TITAN scans?' switch. 
+//   When on, the movie start, number of frames and interval still set the 
+//   time span, but the frames are the TITAN scans within it: each frame 
+//   is centred on its scan, with its edges halfway to the neighbouring 
+//   scans. The step buttons, arrow keys, slider and movie then go scan by 
+//   scan, and the radar data are read at the scan time, whatever 
+//   gather_data_mode, so the volume shown is the one TITAN used. A span 
+//   with no scans keeps regular frames, as do the climatology modes and 
+//   automatic images.
+//
+// Type: boolean
+
+titan_frames_from_scans = TRUE;
+
+///////////// titan_shape /////////////////////////////
+//
+// Shape drawn for each storm.
+//
+// TITAN_SHAPE_ELLIPSE: the ellipse fitted to the projected area. 
+//   TITAN_SHAPE_POLYGON: the projected-area polygon. TITAN_SHAPE_RUNS: 
+//   the runs of the projected area, one rectangle per run of grid cells. 
+//   TITAN_SHAPE_NODE: a small circle at the projected-area centroid.
+//
+// Type: enum
+// Options:
+//     TITAN_SHAPE_ELLIPSE
+//     TITAN_SHAPE_POLYGON
+//     TITAN_SHAPE_RUNS
+//     TITAN_SHAPE_NODE
+
+titan_shape = TITAN_SHAPE_POLYGON;
+
+///////////// titan_fill_shapes ///////////////////////
+//
+// Fill the storm shapes.
+//
+// Filled with the shape colour, at the opacity titan_fill_opacity.
+//
+// Type: boolean
+
+titan_fill_shapes = FALSE;
+
+///////////// titan_fill_opacity //////////////////////
+//
+// Opacity of filled storm shapes (0 to 1).
+//
+// Minimum val: 0
+// Maximum val: 1
+//
+// Type: double
+
+titan_fill_opacity = 0.35;
+
+///////////// titan_plot_current //////////////////////
+//
+// Draw the storms of the current scan.
+//
+// Type: boolean
+
+titan_plot_current = TRUE;
+
+///////////// titan_past //////////////////////////////
+//
+// Past storms of each track drawn.
+//
+// TITAN_EXTENT_OFF: none. TITAN_EXTENT_LIMITED: those within 
+//   titan_past_period_secs of the current scan. TITAN_EXTENT_ALL: back to 
+//   the start of the track.
+//
+// Type: enum
+// Options:
+//     TITAN_EXTENT_OFF
+//     TITAN_EXTENT_LIMITED
+//     TITAN_EXTENT_ALL
+
+titan_past = TITAN_EXTENT_LIMITED;
+
+///////////// titan_past_period_secs //////////////////
+//
+// Period for the limited past (secs).
+//
+// Type: int
+
+titan_past_period_secs = 1800;
+
+///////////// titan_future ////////////////////////////
+//
+// Future storms of each track drawn.
+//
+// As titan_past, after the current scan, with titan_future_period_secs. 
+//   Future storms are known only when the data are not in real time.
+//
+// Type: enum
+// Options:
+//     TITAN_EXTENT_OFF
+//     TITAN_EXTENT_LIMITED
+//     TITAN_EXTENT_ALL
+
+titan_future = TITAN_EXTENT_OFF;
+
+///////////// titan_future_period_secs ////////////////
+//
+// Period for the limited future (secs).
+//
+// Type: int
+
+titan_future_period_secs = 1800;
+
+///////////// titan_forecast //////////////////////////
+//
+// Forecast storm shapes drawn.
+//
+// The current shape moved by the smoothed centroid velocity and scaled 
+//   by the square root of the forecast area ratio, at 
+//   titan_n_forecast_steps steps of titan_forecast_interval_secs (as 
+//   Rview). TITAN_EXTENT_LIMITED: only for storms whose forecast is 
+//   valid, while the forecast volume and area stay at least 1. 
+//   TITAN_EXTENT_ALL: for every storm.
+//
+// Type: enum
+// Options:
+//     TITAN_EXTENT_OFF
+//     TITAN_EXTENT_LIMITED
+//     TITAN_EXTENT_ALL
+
+titan_forecast = TITAN_EXTENT_OFF;
+
+///////////// titan_n_forecast_steps //////////////////
+//
+// Number of forecast steps.
+//
+// Minimum val: 1
+// Maximum val: 20
+//
+// Type: int
+
+titan_n_forecast_steps = 5;
+
+///////////// titan_forecast_interval_secs ////////////
+//
+// Interval between forecast steps (secs).
+//
+// Type: int
+
+titan_forecast_interval_secs = 360;
+
+///////////// titan_plot_track_vectors ////////////////
+//
+// Draw track vectors.
+//
+// Arrows joining the centroids of successive storms of each simple 
+//   track, and from the last storm of a parent track to the first of each 
+//   child (splits and mergers), over the past and future drawn.
+//
+// Type: boolean
+
+titan_plot_track_vectors = TRUE;
+
+///////////// titan_plot_forecast_vectors /////////////
+//
+// Draw forecast vectors.
+//
+// Arrows along the forecast movement of each current storm, one per 
+//   forecast step, when forecasts are drawn.
+//
+// Type: boolean
+
+titan_plot_forecast_vectors = TRUE;
+
+///////////// titan_annotation ////////////////////////
+//
+// Annotation of the current storms.
+//
+// Empty for none. 'track_numbers': complex/simple track numbers. 
+//   'speed': the smoothed speed (km/hr; '*' if the forecast is not 
+//   valid). Otherwise the name of any storm column the TITAN dialog lists 
+//   (Data tab), with the index of a 2-D column in brackets, for example 
+//   'dbz_max', 'dp_zdr_col_ht' or 'pid_vol_frac[4]'. Chosen in the TITAN 
+//   dialog (Plan view tab).
+//
+// Type: string
+
+titan_annotation = "speed";
+
+///////////// titan_annotation_font_size //////////////
+//
+// Font size of the TITAN annotation (points).
+//
+// Type: int
+
+titan_annotation_font_size = 9;
+
+///////////// titan_node_icon_size ////////////////////
+//
+// Diameter of the node icon (pixels), for TITAN_SHAPE_NODE.
+//
+// Type: int
+
+titan_node_icon_size = 8;
+
+///////////// titan_arrow_head_size ///////////////////
+//
+// Length of the arrow heads on TITAN vectors (pixels).
+//
+// Type: int
+
+titan_arrow_head_size = 8;
+
+///////////// titan_current_color /////////////////////
+//
+// Colour of the current storms.
+//
+// Type: string
+
+titan_current_color = "cyan";
+
+///////////// titan_past_color ////////////////////////
+//
+// Colour of the past storms.
+//
+// Type: string
+
+titan_past_color = "yellow";
+
+///////////// titan_future_color //////////////////////
+//
+// Colour of the future storms.
+//
+// Type: string
+
+titan_future_color = "seagreen";
+
+///////////// titan_forecast_color ////////////////////
+//
+// Colour of the forecast storms and forecast vectors.
+//
+// Type: string
+
+titan_forecast_color = "red";
+
+///////////// titan_past_vector_color /////////////////
+//
+// Colour of the past track vectors.
+//
+// Type: string
+
+titan_past_vector_color = "magenta";
+
+///////////// titan_future_vector_color ///////////////
+//
+// Colour of the future track vectors.
+//
+// Type: string
+
+titan_future_vector_color = "seagreen";
+
+///////////// titan_annotation_color //////////////////
+//
+// Colour of the annotation and the scan label.
+//
+// Type: string
+
+titan_annotation_color = "yellow";
+
+///////////// titan_current_line_width ////////////////
+//
+// Line width of the current storms (pixels).
+//
+// Type: int
+
+titan_current_line_width = 2;
+
+///////////// titan_line_width ////////////////////////
+//
+// Line width of the past, future and forecast storms and the vectors 
+//   (pixels).
+//
+// Type: int
+
+titan_line_width = 1;
+
+///////////// titan_track_type ////////////////////////
+//
+// What a selected track includes.
+//
+// A track is selected by clicking on a storm of the current scan in the 
+//   plan view, or from the track table in the TITAN dialog (Selection 
+//   tab). TITAN_TRACK_COMPLEX: every simple track of the storm's complex 
+//   track. TITAN_TRACK_SIMPLE: the storm's simple track only. 
+//   TITAN_TRACK_PARTIAL: as Rview's partial track, the simple tracks of 
+//   the family within titan_partial_past_secs before and 
+//   titan_partial_future_secs after the current scan that are connected 
+//   to the storm's simple track through mergers and splits in that 
+//   period; it follows the current scan as time moves.
+//
+// Type: enum
+// Options:
+//     TITAN_TRACK_COMPLEX
+//     TITAN_TRACK_SIMPLE
+//     TITAN_TRACK_PARTIAL
+
+titan_track_type = TITAN_TRACK_COMPLEX;
+
+///////////// titan_partial_past_secs /////////////////
+//
+// Past period of a partial track (secs).
+//
+// Type: int
+
+titan_partial_past_secs = 1800;
+
+///////////// titan_partial_future_secs ///////////////
+//
+// Future period of a partial track (secs).
+//
+// Type: int
+
+titan_partial_future_secs = 1800;
+
+///////////// titan_click_to_select ///////////////////
+//
+// Select a TITAN track by clicking in the plan view.
+//
+// A left click picks the storm of the current scan whose shape contains 
+//   the point, else the storm whose projected-area centroid is nearest, 
+//   within a few pixels; a click away from any storm leaves the selection 
+//   as it is. The click report works as before. Can be changed in the 
+//   TITAN dialog (Selection tab).
+//
+// Type: boolean
+
+titan_click_to_select = TRUE;
+
+///////////// titan_tracks_shown //////////////////////
+//
+// Which tracks are drawn in the plan view.
+//
+// TITAN_TRACKS_ALL: every track alive at the current scan, with the 
+//   selected track highlighted and the others dimmed 
+//   (titan_unselected_opacity). TITAN_TRACKS_SELECTED: the selected track 
+//   only; nothing while no track is selected.
+//
+// Type: enum
+// Options:
+//     TITAN_TRACKS_ALL
+//     TITAN_TRACKS_SELECTED
+
+titan_tracks_shown = TITAN_TRACKS_ALL;
+
+///////////// titan_unselected_opacity ////////////////
+//
+// Opacity of the other tracks while a track is selected (0 to 1).
+//
+// 1 for no dimming. Their annotation is not dimmed.
+//
+// Minimum val: 0
+// Maximum val: 1
+//
+// Type: double
+
+titan_unselected_opacity = 0.6;
+
+///////////// titan_selected_extra_width //////////////
+//
+// Extra line width of the selected track (pixels).
+//
+// Added to the line widths of the selected track's storms and vectors.
+//
+// Minimum val: 0
+// Maximum val: 5
+//
+// Type: int
+
+titan_selected_extra_width = 1;
+
+//======================================================================
+//
+// TITAN TIME HISTORY.
+//
+// The time-history window shows the selected track over its life: a 
+//   vertical stack of panels sharing the time axis, opened from the TITAN 
+//   dialog (Selection tab). The panels set here are the ones it starts 
+//   with; its Panels menu changes them while Lucid runs.
+//
+//======================================================================
+ 
+///////////// titan_hist_panels ///////////////////////
+//
+// The panels of the time-history window, top to bottom.
+//
+// type:
+//   TITAN_PANEL_TIME_SERIES: the time series of one or more storm 
+//   columns.
+//   TITAN_PANEL_TIME_HEIGHT: a layer column (as the TITAN dialog's Data 
+//   tab lists them) as a colour image of time against height, with traces 
+//   of storm columns over it.
+//   TITAN_PANEL_DISTRIBUTION: a 2-D storm column (pid_vol_frac, 
+//   echo_type_vol_frac, <field>_hist_vol, ...) or dbz_hist, the 
+//   reflectivity histogram, as the fraction of the volume in each class 
+//   or bin, stacked, at each scan.
+//
+// columns: for a time series, the storm columns, comma separated, 
+//   element k of a 2-D column as name[k], for example pid_vol_frac[3]; 
+//   for a time-height, the layer column; for a distribution, the 2-D 
+//   column or dbz_hist.
+//
+// log_scale: a log10 y axis (time series).
+//
+// traces: for a time-height, the storm columns drawn as lines over it, 
+//   comma separated: heights such as top, base, ht_of_dbz_max, 
+//   vol_centroid_z, refl_centroid_z, dp_freezing_level_ht.
+//
+// scale_min, scale_max: the y range of a time series, or the colour 
+//   scale range of a time-height; equal for automatic.
+//
+// For a track with more than one simple track (mergers and splits), 
+//   each simple track is a trace of a time series, and the family 
+//   combined another (titan_hist_branches); time-heights and 
+//   distributions show the family combined. The family is combined at 
+//   each scan by a rule per column: volumes, areas, masses, fluxes and 
+//   counts summed; maxima (top, max dBZ, hail metrics, the *_max columns) 
+//   maxed; minima (base, *_min) minned; everything else, such as 
+//   fractions and means, volume-weighted (layer columns: weighted by 
+//   layer area).
+//
+// Type: struct
+//   typedef struct {
+//      titan_panel_type_t type;
+//        Options:
+//          TITAN_PANEL_TIME_SERIES
+//          TITAN_PANEL_TIME_HEIGHT
+//          TITAN_PANEL_DISTRIBUTION
+//      string columns;
+//      boolean log_scale;
+//      string traces;
+//      double scale_min;
+//      double scale_max;
+//   }
+//
+// 1D array - variable length.
+
+titan_hist_panels = {
+  {
+    type = TITAN_PANEL_TIME_SERIES,
+    columns = "volume",
+    log_scale = FALSE,
+    traces = "",
+    scale_min = 0,
+    scale_max = 0
+  }
+  ,
+  {
+    type = TITAN_PANEL_TIME_SERIES,
+    columns = "proj_area",
+    log_scale = FALSE,
+    traces = "",
+    scale_min = 0,
+    scale_max = 0
+  }
+  ,
+  {
+    type = TITAN_PANEL_TIME_SERIES,
+    columns = "precip_flux",
+    log_scale = FALSE,
+    traces = "",
+    scale_min = 0,
+    scale_max = 0
+  }
+  ,
+  {
+    type = TITAN_PANEL_TIME_SERIES,
+    columns = "mass",
+    log_scale = FALSE,
+    traces = "",
+    scale_min = 0,
+    scale_max = 0
+  }
+  ,
+  {
+    type = TITAN_PANEL_TIME_HEIGHT,
+    columns = "dbz_max",
+    log_scale = FALSE,
+    traces = "top, base, ht_of_dbz_max, dp_freezing_level_ht",
+    scale_min = 0,
+    scale_max = 0
+  }
+  ,
+  {
+    type = TITAN_PANEL_DISTRIBUTION,
+    columns = "dbz_hist",
+    log_scale = FALSE,
+    traces = "",
+    scale_min = 0,
+    scale_max = 0
+  }
+};
+
+///////////// titan_hist_branches /////////////////////
+//
+// The traces of a track with more than one simple track.
+//
+// TITAN_BRANCHES_SIMPLE: one trace per simple track. 
+//   TITAN_BRANCHES_TOTAL: the family combined only. TITAN_BRANCHES_BOTH: 
+//   both. A track of one simple track has one trace.
+//
+// Type: enum
+// Options:
+//     TITAN_BRANCHES_SIMPLE
+//     TITAN_BRANCHES_TOTAL
+//     TITAN_BRANCHES_BOTH
+
+titan_hist_branches = TITAN_BRANCHES_BOTH;
+
+///////////// titan_hist_forecast /////////////////////
+//
+// Show the forecast in the time-history window.
+//
+// From the current scan, titan_n_forecast_steps steps of 
+//   titan_forecast_interval_secs, from the rates of change TITAN computes 
+//   (dval_dt), for volume, proj_area, mass, precip_flux, top and dbz_max; 
+//   dashed. Only for storms whose forecast is valid.
+//
+// Type: boolean
+
+titan_hist_forecast = TRUE;
+
+///////////// titan_hist_legend ///////////////////////
+//
+// Show a legend in each time-history panel.
+//
+// Type: boolean
+
+titan_hist_legend = TRUE;
+
+///////////// titan_hist_width ////////////////////////
+//
+// Initial width of the time-history window (pixels).
+//
+// Minimum val: 300
+//
+// Type: int
+
+titan_hist_width = 700;
+
+///////////// titan_hist_height ///////////////////////
+//
+// Initial height of the time-history window (pixels).
+//
+// Minimum val: 300
+//
+// Type: int
+
+titan_hist_height = 950;
+
+//======================================================================
+//
+// </TITAN>.
+//
+//======================================================================
+ 
+//======================================================================
+//
+// <TERRAIN>.
+//
+// Terrain heights, from a gridded field. In the vertical section the 
+//   ground is drawn beneath the surface, and in the plan view of a 3-D 
+//   field on height levels the cells where the ground reaches the 
+//   selected height are masked. The terrain grid may be on any 
+//   projection.
+//
+//======================================================================
+ 
 ///////////// terrain_url /////////////////////////////
 //
-// Used to located gridded terrain data. Set to empty string for no 
-//   terrain.
+// URL and field of the terrain heights. Empty for no terrain.
 //
-// Terrain_URL 
-//  Note example URL:
-//   mdvp::static//venus::mdv/terrain&Elevation
-//  Field name follows the Ampersand. Use #N for field number override   
-//   Use caret: ^ as a substitute for spaces in field names.
+// The MDV URL, then the field name after the last '&', e.g. 
+//   'mdvp:://localhost::mdv/terrain&Elevation'. It is read once, from the 
+//   file closest in time to the first time displayed, however far away, 
+//   and kept as the time changes, so a single file serves for any time.
 //
 // Type: string
 
 terrain_url = "";
 
+///////////// terrain_active //////////////////////////
+//
+// Show terrain at startup.
+//
+// Terrain can be switched on and off in the vertical section window; 
+//   this sets its state at startup. Ignored if terrain_url is empty.
+//
+// Type: boolean
+
+terrain_active = TRUE;
+
 ///////////// terrain_height_scaler ///////////////////
 //
-// Conversion from terrain units to local coords.
+// Factor converting terrain values to the units of the data's height 
+//   levels.
 //
-// Choose a scaler which converts plane height values
-// Default is Hecto-feet (FL) per meter.
+// MDV height levels are normally in km, and terrain heights in m, so 
+//   the default, 0.001, converts m to km.
 //
 // Type: double
 
 terrain_height_scaler = 0.001;
 
-///////////// landuse_url /////////////////////////////
+///////////// terrain_surface_color ///////////////////
 //
-// Used to located gridded land use data.
-//
-// Land Use URL 
-//  Note URL is of the form 
-//   mdvp::[param_file]//host.dom::dir/dir&field_name
-//  Field name follows the last ampersand.
-//  Land use is drawn beneath all other fields, as a background. It is 
-//   usually an image (RGBA32 in MDV), such as shaded relief or a map, 
-//   drawn with its own colours; a data field is drawn with 
-//   landuse_colorscale. The file closest in time to the displayed time is 
-//   used, however far away, so a single file serves for any time.
+// Colour of the ground surface line in the vertical section.
 //
 // Type: string
 
-landuse_url = "/home/dixon/data/TitanDP/mdv/relief_20150626&RGBA";
+terrain_surface_color = "sienna";
 
-///////////// landuse_colorscale //////////////////////
+///////////// terrain_fill_color //////////////////////
 //
-// Color lookup table for Land use.
-//
-// Land Use colorscale file name
-//  Note: Lucid looks in the colorscale dir, then in the current dir for 
-//   this file.
-//  Not needed, and may be empty, if land use is an image (RGBA32).
+// Colour of the ground: the fill below the surface in the vertical 
+//   section, and the mask in the plan view.
 //
 // Type: string
 
-landuse_colorscale = "terrain_front.colors";
+terrain_fill_color = "red4";
 
-///////////// landuse_render_method ///////////////////
+//======================================================================
 //
-// Land Use rendering style.
+// </TERRAIN>.
 //
-// Use Contours only for continuous data like elevation. Ignored for an 
-//   image (RGBA32), which is always drawn as an image.
+//======================================================================
+ 
+//======================================================================
 //
-// Type: enum
-// Options:
-//     TERRAIN_RENDER_FILLED_CONT
-//     TERRAIN_RENDER_RECTANGLES
-//     TERRAIN_RENDER_DYNAMIC_CONTOURS
+// <BASEMAP>.
+//
+// A basemap drawn beneath all other fields: usually an image (RGBA32 in 
+//   MDV), such as shaded relief or a map, made with Image2Mdv. CIDD 
+//   called this land use. Not to be confused with the background colours 
+//   of the windows.
+//
+//======================================================================
+ 
+///////////// basemap_url /////////////////////////////
+//
+// URL and field of the basemap. Empty for no basemap.
+//
+// The MDV URL, then the field name after the last '&', e.g. 
+//   'mdvp:://localhost::mdv/relief&RGBA'. The grid may be on any 
+//   projection. It is read once, from the file closest in time to the 
+//   first time displayed, however far away, and kept as the time changes, 
+//   so a single file serves for any time.
+//
+// Type: string
 
-landuse_render_method = TERRAIN_RENDER_FILLED_CONT;
+basemap_url = "";
 
-///////////// landuse_active //////////////////////////
+///////////// basemap_active //////////////////////////
 //
-// Default Display state of Land Use/ Basemap.
+// Show the basemap at startup.
 //
-// If FALSE, land use is neither read nor drawn.
+// The basemap can be switched on and off in the Overlays menu; this 
+//   sets its state at startup. Ignored if basemap_url is empty.
 //
 // Type: boolean
 
-landuse_active = TRUE;
+basemap_active = TRUE;
 
+///////////// basemap_colorscale //////////////////////
+//
+// Colour scale for a basemap that is a data field.
+//
+// Not needed for an image, which carries its own colours: leave empty, 
+//   or 'none'. A data field is drawn as filled grid cells with this 
+//   scale. Lucid looks in the colour scale dir, then in the current dir.
+//
+// Type: string
+
+basemap_colorscale = "";
+
+//======================================================================
+//
+// </BASEMAP>.
+//
+//======================================================================
+ 
+//======================================================================
+//
+// <IMAGE_FIELDS>.
+//
+// Image fields are fields stored as RGBA32 in MDV, such as a basemap, 
+//   shaded relief or a satellite picture. These settings apply to all of 
+//   them: basemap, main field or overlay.
+//
+//======================================================================
+ 
 ///////////// image_intensity /////////////////////////
 //
-// Intensity of image (RGBA) fields, 0 to 1.
+// Intensity of image fields, 0 to 1.
 //
-// Images are fields stored as RGBA32 in MDV, such as a land use or 
-//   shaded relief background (landuse_url) or a satellite picture. The 
-//   red, green and blue of each cell are multiplied by this factor, so a 
-//   value below 1 darkens the image and lets the data drawn over it stand 
-//   out. The CIDD default was 0.8 (cidd.image_inten).
+// The red, green and blue of each cell are multiplied by this factor, 
+//   so a value below 1 darkens the image and lets the data drawn over it 
+//   stand out. The CIDD default was 0.8 (cidd.image_inten).
 //
 // Minimum val: 0
 // Maximum val: 1
@@ -2819,7 +4319,7 @@ image_intensity = 0.8;
 
 ///////////// image_alpha_blending ////////////////////
 //
-// Blend image (RGBA) cells with the layers beneath, using their alpha.
+// Blend image cells with the layers beneath, using their alpha.
 //
 // If FALSE (as CIDD), a cell with alpha 0 is transparent and any other 
 //   cell is drawn opaque. If TRUE, the alpha of each cell is used, so 
@@ -2834,33 +4334,17 @@ image_alpha_blending = FALSE;
 // Report the RGBA values of image cells under the cursor.
 //
 // If TRUE, the cursor value report and the click report show the red, 
-//   green, blue and alpha of an image (RGBA32) field's cell. If FALSE, 
-//   image fields are left out of these reports, as their colours are 
-//   rarely of use.
+//   green, blue and alpha of an image field's cell. If FALSE, image 
+//   fields are left out of these reports, as their colours are rarely of 
+//   use.
 //
 // Type: boolean
 
 image_report_rgba_values = FALSE;
 
-///////////// terrain_earth_color1 ////////////////////
-//
-// Earth's skin color.
-//
-// Type: string
-
-terrain_earth_color1 = "sienna";
-
-///////////// terrain_earth_color2 ////////////////////
-//
-// Earth's core color.
-//
-// Type: string
-
-terrain_earth_color2 = "red4";
-
 //======================================================================
 //
-// </TERRAIN>.
+// </IMAGE_FIELDS>.
 //
 //======================================================================
  
@@ -3018,17 +4502,6 @@ wind_scaler = 3;
 // Type: double
 
 wind_time_scale_interval = 10;
-
-///////////// wind_w_scale_factor /////////////////////
-//
-// Scale the vertical velocity by this factor, relative to the U/V. .
-//
-// W tends to be small compared to U/V. Scaling it up makes the 
-//   rendering more meaningful.
-//
-// Type: double
-
-wind_w_scale_factor = 10;
 
 ///////////// wind_units_scale_factor /////////////////
 //
@@ -3363,7 +4836,11 @@ images_set_height_list = FALSE;
 // Type: double
 // 1D array - variable length.
 
-images_height_list = { 1, 2, 4 };
+images_height_list = {
+ 1,
+ 2,
+ 4
+};
 
 ///////////// images_set_zoom_list ////////////////////
 //
@@ -3387,7 +4864,9 @@ images_set_zoom_list = FALSE;
 // Type: string
 // 1D array - variable length.
 
-images_zoom_list = { "100km" };
+images_zoom_list = {
+ "100km"
+};
 
 ///////////// images_output_geo_xml ///////////////////
 //
@@ -3491,7 +4970,11 @@ images_vsection_waypts_in_latlon = FALSE;
 // 1D array - variable length.
 
 images_vsection_spec = {
-  { "RHI-north", 2, "(0, 0) (0, 150)"}
+  {
+    vsection_label = "RHI-north",
+    n_waypts = 2,
+    waypt_locs = "(0, 0) (0, 150)"
+  }
 };
 
 //======================================================================

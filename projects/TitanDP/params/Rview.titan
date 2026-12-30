@@ -22,7 +22,7 @@ Rview.instance: titan
 # In archive mode, the time_requested is used.
 #
 
-Rview.time_requested: 2015 06 26 00 00 00
+Rview.time_requested: 2015 06 26 00 15 00
 Rview.mode: archive
 Rview.time_label: UTC
 Rview.localtime: false
@@ -228,7 +228,7 @@ Rview.use_track_data: true
 
 # If you are using track data you need to specify the URL for the DsTitanServer
 
-Rview.titan_server_url: $(DATA_DIR)/titan/storms
+Rview.titan_server_url: $(DATA_DIR)/titan/kftg/storms
 
 # How often to check for new track data (secs)
 
