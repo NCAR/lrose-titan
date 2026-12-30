@@ -272,25 +272,25 @@ ancillary_input_fields = {
   {
     role = FIELD_ZDR,
     name = "ZDR",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
     role = FIELD_KDP,
     name = "KDP",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
     role = FIELD_RHOHV,
     name = "RHOHV",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
     role = FIELD_PID,
     name = "PID",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
@@ -302,13 +302,13 @@ ancillary_input_fields = {
   {
     role = FIELD_QPE_2D,
     name = "QPE_HYBRID",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
     role = FIELD_ECHO_TYPE_3D,
     name = "EchoType3D",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
@@ -326,25 +326,25 @@ ancillary_input_fields = {
   {
     role = FIELD_TERRAIN_HT,
     name = "terrain_ht",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
     role = FIELD_COVERAGE,
     name = "Coverage",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
     role = FIELD_BEAM_HT,
     name = "BeamHt",
-    required = FALSE
+    required = TRUE
   }
   ,
   {
     role = FIELD_EXTINCTION,
     name = "extinction",
-    required = FALSE
+    required = TRUE
   }
 };
 
@@ -836,7 +836,7 @@ precip_computation_mode = PRECIP_FROM_COLUMN_MAX;
 //
 // Type: double
 
-precip_min_ht = 0;
+precip_min_ht = 3;
 
 ///////////// precip_max_ht ///////////////////////////
 //
@@ -849,7 +849,7 @@ precip_min_ht = 0;
 //
 // Type: double
 
-precip_max_ht = 6;
+precip_max_ht = 5;
 
 ///////////// precip_plane_ht /////////////////////////
 //
@@ -861,7 +861,7 @@ precip_max_ht = 6;
 //
 // Type: double
 
-precip_plane_ht = 2;
+precip_plane_ht = 3;
 
 //======================================================================
 //
@@ -956,7 +956,7 @@ dbz_hist_interval = 3;
 //
 // Type: boolean
 
-use_model_temperature = FALSE;
+use_model_temperature = TRUE;
 
 ///////////// use_model_data_from_input_volume ////////
 //
@@ -970,7 +970,7 @@ use_model_temperature = FALSE;
 //
 // Type: boolean
 
-use_model_data_from_input_volume = FALSE;
+use_model_data_from_input_volume = TRUE;
 
 ///////////// model_data_url //////////////////////////
 //
@@ -1035,7 +1035,7 @@ model_temp_field_name = "TEMP";
 //
 // Type: string
 
-model_u_field_name = "U";
+model_u_field_name = "UVEL";
 
 ///////////// model_v_field_name //////////////////////
 //
@@ -1047,7 +1047,7 @@ model_u_field_name = "U";
 //
 // Type: string
 
-model_v_field_name = "V";
+model_v_field_name = "VVEL";
 
 //======================================================================
 //
@@ -1083,7 +1083,7 @@ model_v_field_name = "V";
 //
 // Type: boolean
 
-compute_temp_props = FALSE;
+compute_temp_props = TRUE;
 
 ///////////// divergence_level_temp_c /////////////////
 //
@@ -1119,7 +1119,7 @@ divergence_level_temp_c = -25;
 //
 // Type: boolean
 
-compute_pid_props = FALSE;
+compute_pid_props = TRUE;
 
 ///////////// pid_classes /////////////////////////////
 //
@@ -1397,7 +1397,7 @@ pid_classes = {
 //
 // Type: boolean
 
-compute_echo_type_props = FALSE;
+compute_echo_type_props = TRUE;
 
 ///////////// echo_types //////////////////////////////
 //
@@ -1514,7 +1514,7 @@ echo_types = {
 //
 // Type: boolean
 
-compute_zdr_kdp_columns = FALSE;
+compute_zdr_kdp_columns = TRUE;
 
 ///////////// zdr_column //////////////////////////////
 //
@@ -1596,7 +1596,7 @@ kdp_column = {
 //
 // Type: boolean
 
-compute_layer_props = FALSE;
+compute_layer_props = TRUE;
 
 ///////////// compute_histograms //////////////////////
 //
@@ -1616,7 +1616,7 @@ compute_layer_props = FALSE;
 //
 // Type: boolean
 
-compute_histograms = FALSE;
+compute_histograms = TRUE;
 
 ///////////// dp_histograms ///////////////////////////
 //
@@ -1699,7 +1699,7 @@ dp_histograms = {
 //
 // Type: boolean
 
-compute_storm_stats = FALSE;
+compute_storm_stats = TRUE;
 
 ///////////// dp_storm_stats //////////////////////////
 //
@@ -1781,7 +1781,7 @@ dp_storm_stats = {
 //
 // Type: boolean
 
-compute_rotation = FALSE;
+compute_rotation = TRUE;
 
 ///////////// compute_terrain_props ///////////////////
 //
@@ -1799,7 +1799,7 @@ compute_rotation = FALSE;
 //
 // Type: boolean
 
-compute_terrain_props = FALSE;
+compute_terrain_props = TRUE;
 
 ///////////// blockage_extinction_threshold ///////////
 //
@@ -1841,7 +1841,7 @@ blockage_extinction_threshold = 0.5;
 //
 // Type: boolean
 
-store_model_winds = FALSE;
+store_model_winds = TRUE;
 
 //======================================================================
 //
@@ -1971,7 +1971,7 @@ FOKR_cat4_zmax_thresh = 65;
 //
 // Type: string
 
-storm_data_dir = "$(DATA_DIR)/titanDP/storms";
+storm_data_dir = "$(DATA_DIR)/titanDP/kftg/storms";
 
 ///////////// store_storm_runs ////////////////////////
 //
