@@ -4052,7 +4052,7 @@ titan_hist_panels = {
   {
     type = TITAN_PANEL_TIME_SERIES,
     columns = "volume",
-    log_scale = FALSE,
+    log_scale = TRUE,
     traces = "",
     scale_min = 0,
     scale_max = 0
@@ -4061,7 +4061,7 @@ titan_hist_panels = {
   {
     type = TITAN_PANEL_TIME_SERIES,
     columns = "proj_area",
-    log_scale = FALSE,
+    log_scale = TRUE,
     traces = "",
     scale_min = 0,
     scale_max = 0
@@ -4070,7 +4070,7 @@ titan_hist_panels = {
   {
     type = TITAN_PANEL_TIME_SERIES,
     columns = "precip_flux",
-    log_scale = FALSE,
+    log_scale = TRUE,
     traces = "",
     scale_min = 0,
     scale_max = 0
@@ -4079,7 +4079,7 @@ titan_hist_panels = {
   {
     type = TITAN_PANEL_TIME_SERIES,
     columns = "mass",
-    log_scale = FALSE,
+    log_scale = TRUE,
     traces = "",
     scale_min = 0,
     scale_max = 0
