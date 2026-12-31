@@ -4237,7 +4237,7 @@ titan_hist_pid_color_field = "auto";
 //
 // Type: string
 
-titan_hist_dbz_color_field = "auto";
+titan_hist_dbz_color_field = "none";
 
 ///////////// titan_hist_width ////////////////////////
 //
