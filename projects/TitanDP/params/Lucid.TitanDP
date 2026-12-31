@@ -4152,7 +4152,7 @@ titan_hist_panels = {
     type = TITAN_PANEL_TIME_HEIGHT,
     columns = "pid_dominant",
     log_scale = FALSE,
-    traces = "",
+    traces = "dp_freezing_level_ht",
     scale_min = 0,
     scale_max = 0
   }
