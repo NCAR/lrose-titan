@@ -3628,8 +3628,9 @@ titan_frames_from_scans = TRUE;
 //
 // TITAN_SHAPE_ELLIPSE: the ellipse fitted to the projected area. 
 //   TITAN_SHAPE_POLYGON: the projected-area polygon. TITAN_SHAPE_RUNS: 
-//   the runs of the projected area, one rectangle per run of grid cells. 
-//   TITAN_SHAPE_NODE: a small circle at the projected-area centroid.
+//   the outline of the projected area's grid cells (its runs), shown as 
+//   Outline in the Plan view settings window. TITAN_SHAPE_NODE: a small 
+//   circle at the projected-area centroid.
 //
 // Type: enum
 // Options:
@@ -4061,7 +4062,9 @@ titan_selected_extra_width = 1;
 //   columns.
 //   TITAN_PANEL_TIME_HEIGHT: a layer column (as the Titan Data summary 
 //   window lists them) as a colour image of time against height, with 
-//   traces of storm columns over it.
+//   traces of storm columns over it. The category columns pid_dominant 
+//   and pid_dominant_group get a colour per PID class or group, with a 
+//   legend, instead of a colour scale.
 //   TITAN_PANEL_DISTRIBUTION: a 2-D storm column (pid_vol_frac, 
 //   echo_type_vol_frac, <field>_hist_vol, ...) or dbz_hist, the 
 //   reflectivity histogram, as the fraction of the volume in each class 
@@ -4085,11 +4088,12 @@ titan_selected_extra_width = 1;
 //   each simple track is a trace of a time series, and the family 
 //   combined another (titan_hist_branches); time-heights and 
 //   distributions show the family combined. The family is combined at 
-//   each scan by a rule per column: volumes, areas, masses, fluxes and 
-//   counts summed; maxima (top, max dBZ, hail metrics, the *_max columns) 
-//   maxed; minima (base, *_min) minned; everything else, such as 
-//   fractions and means, volume-weighted (layer columns: weighted by 
-//   layer area).
+//   each scan by a rule per column: pid_dominant, pid_dominant_group and 
+//   pid_dominant_frac take the value of the storm with the most area in 
+//   the layer; volumes, areas, masses, fluxes and counts summed; maxima 
+//   (top, max dBZ, hail metrics, the *_max columns) maxed; minima (base, 
+//   *_min) minned; everything else, such as fractions and means, 
+//   volume-weighted (layer columns: weighted by layer area).
 //
 // Type: struct
 //   typedef struct {
@@ -4110,7 +4114,7 @@ titan_selected_extra_width = 1;
 titan_hist_panels = {
   {
     type = TITAN_PANEL_TIME_SERIES,
-    columns = "volume",
+    columns = "volume, area_mean, mass",
     log_scale = TRUE,
     traces = "",
     scale_min = 0,
@@ -4119,25 +4123,7 @@ titan_hist_panels = {
   ,
   {
     type = TITAN_PANEL_TIME_SERIES,
-    columns = "proj_area",
-    log_scale = TRUE,
-    traces = "",
-    scale_min = 0,
-    scale_max = 0
-  }
-  ,
-  {
-    type = TITAN_PANEL_TIME_SERIES,
-    columns = "precip_flux",
-    log_scale = TRUE,
-    traces = "",
-    scale_min = 0,
-    scale_max = 0
-  }
-  ,
-  {
-    type = TITAN_PANEL_TIME_SERIES,
-    columns = "mass",
+    columns = "precip_flux, vil_from_maxz, dp_precip_flux",
     log_scale = TRUE,
     traces = "",
     scale_min = 0,
@@ -4154,8 +4140,17 @@ titan_hist_panels = {
   }
   ,
   {
-    type = TITAN_PANEL_DISTRIBUTION,
-    columns = "dbz_hist",
+    type = TITAN_PANEL_TIME_HEIGHT,
+    columns = "mass",
+    log_scale = FALSE,
+    traces = "",
+    scale_min = 0,
+    scale_max = 0
+  }
+  ,
+  {
+    type = TITAN_PANEL_TIME_HEIGHT,
+    columns = "pid_dominant",
     log_scale = FALSE,
     traces = "",
     scale_min = 0,
@@ -4169,7 +4164,9 @@ titan_hist_panels = {
 //
 // TITAN_BRANCHES_SIMPLE: one trace per simple track. 
 //   TITAN_BRANCHES_TOTAL: the family combined only. TITAN_BRANCHES_BOTH: 
-//   both. A track of one simple track has one trace.
+//   both. A track of one simple track has one trace. Changed in the 
+//   time-history window by the View menu toggles Simple tracks and Family 
+//   combined.
 //
 // Type: enum
 // Options:
