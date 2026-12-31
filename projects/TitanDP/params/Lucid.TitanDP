@@ -4174,7 +4174,7 @@ titan_hist_panels = {
 //     TITAN_BRANCHES_TOTAL
 //     TITAN_BRANCHES_BOTH
 
-titan_hist_branches = TITAN_BRANCHES_BOTH;
+titan_hist_branches = TITAN_BRANCHES_TOTAL;
 
 ///////////// titan_hist_forecast /////////////////////
 //
@@ -4187,7 +4187,7 @@ titan_hist_branches = TITAN_BRANCHES_BOTH;
 //
 // Type: boolean
 
-titan_hist_forecast = TRUE;
+titan_hist_forecast = FALSE;
 
 ///////////// titan_hist_legend ///////////////////////
 //
