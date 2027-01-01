@@ -3,3 +3,9 @@
 setenv DATA_DIR $HOME/data/TitanDP
 setenv PROJ_DIR $HOME/git/lrose-titan/projects/TitanDP
 
+setenv NCXX_MT_COMPRESS TRUE
+setenv NCXX_MT_COMPRESS_THREADS 8
+setenv NCXX_MT_COMPRESS_DEBUG TRUE
+
+setenv NCXX_MT_DECOMPRESS TRUE
+setenv NCXX_MT_DECOMPRESS_DEBUG TRUE
