@@ -78,7 +78,6 @@ setenv DATA_DISTRIB_LOG_DIR $LOG_DIR/distrib
 setenv ERRORS_LOG_DIR $LOG_DIR/errors
 setenv RESTART_LOG_DIR $LOG_DIR/restart
 
-setenv PROCMAP_HOST localhost
 setenv DATA_MAPPER_ACTIVE true
 setenv LDATA_FMQ_ACTIVE true
 
